@@ -1,0 +1,75 @@
+table CommitedInventory
+	lineageTag: 809b3914-8a46-4f9c-ae3a-e6cc825bbbea
+
+	column Committed
+		formatString: 0
+		lineageTag: 165b2d52-d6eb-4e41-b9f4-6b29e571bf6f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Committed]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductWarehouse
+		lineageTag: 6c98416d-95da-4c70-bf8a-ba916db45f44
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Warehouse Inventory[ProductWarehouse]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CommitedInventory = calculated
+		mode: import
+		source = ```
+				
+				SUMMARIZE(
+				    FILTER(
+				        'Warehouse Inventory',
+				        NOT(
+				            RELATED('Client Transactions'[Transaction Type]) IN {
+				                "Receive to Warehouse",
+				                "Procurement"
+				            }
+				        )
+				        &&
+				        CALCULATE(
+				            COUNTROWS(
+				                FILTER(
+				                    'Warehouse Inventory',
+				                    'Warehouse Inventory'[State] IN {
+				                        "QCC",
+				                        "Courier",
+				                        "Ready to ship",
+				                        "Defective",
+				                        "Needs attention"
+				                        
+				                    }
+				                )
+				            )
+				        ) > 0
+				    ),
+				    'Warehouse Inventory'[ProductWarehouse],
+				    "Committed",
+				    SUMX(
+				        FILTER(
+				            'Warehouse Inventory',
+				            'Warehouse Inventory'[State] IN {
+				                "QCC",
+				                "Courier",
+				                "Ready to ship",
+				                "Defective",
+				                "Needs attention"
+				                
+				            }
+				        ),
+				        'Warehouse Inventory'[Quantity]
+				    )
+				)
+				
+				
+				
+				
+				```
+
+	annotation PBI_Id = 28c4a2e9bb794d1f8f3a3f779a385daf
+

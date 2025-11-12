@@ -1,0 +1,425 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 371.03998381640469,
+        "y": 24233.21219964726
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1047.5023822832807,
+            "y": 27772.919998433743
+          },
+          "nodeIndex": "Apple Sales",
+          "nodeLineageTag": "5c3166a7-3674-4f1f-ac70-14b0a3cfc763",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 2762.61217774047,
+            "y": 22296.680700799305
+          },
+          "nodeIndex": "Client Transactions",
+          "nodeLineageTag": "125b8e2b-7ea2-455d-99fc-4ac5a870a9df",
+          "size": {
+            "height": 501.34717409901532,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 1053.4898168659945,
+            "y": 23712.032316040422
+          },
+          "nodeIndex": "CommitedInventory",
+          "nodeLineageTag": "809b3914-8a46-4f9c-ae3a-e6cc825bbbea",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 2292.3994412011098,
+            "y": 22694.343312703986
+          },
+          "nodeIndex": "Company",
+          "nodeLineageTag": "dce70127-3a9c-43e9-974a-737ec815b1a4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 1275.0617327555503,
+            "y": 23306.876009967182
+          },
+          "nodeIndex": "Model category",
+          "nodeLineageTag": "c47b659f-38c2-448b-9379-09191fce52e4",
+          "size": {
+            "height": 212.3934626992459,
+            "width": 234
+          },
+          "zIndex": 22
+        },
+        {
+          "location": {
+            "x": 1073.3534150940561,
+            "y": 23922.745434509983
+          },
+          "nodeIndex": "OnHandInventory",
+          "nodeLineageTag": "9adba4a7-4e77-4c96-8a3d-6aecaa075d86",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 27
+        },
+        {
+          "location": {
+            "x": 2652.30641823757,
+            "y": 25250.339230083984
+          },
+          "nodeIndex": "Packing Slip Detail",
+          "nodeLineageTag": "d5076d13-c831-48bc-b654-7988ee995d25",
+          "size": {
+            "height": 263.29602924871506,
+            "width": 234
+          },
+          "zIndex": 24
+        },
+        {
+          "location": {
+            "x": 1770.0850438215323,
+            "y": 22871.454329744029
+          },
+          "nodeIndex": "Product Model",
+          "nodeLineageTag": "f95df7c4-5b59-4564-ac24-d6db479c7633",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 2657.8342142568617,
+            "y": 23018.978686087037
+          },
+          "nodeIndex": "Transaction Details",
+          "nodeLineageTag": "d903a314-bd91-49ad-b23b-82a39ae610f3",
+          "size": {
+            "height": 553.87887541082182,
+            "width": 234
+          },
+          "zIndex": 28
+        },
+        {
+          "location": {
+            "x": 2649.8039006645031,
+            "y": 23915.612551723818
+          },
+          "nodeIndex": "Warehouse Details",
+          "nodeLineageTag": "406ba084-691e-42c3-a3e9-5c4a66db343b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 1826.4391916851932,
+            "y": 23575.607878038256
+          },
+          "nodeIndex": "Warehouse Inventory",
+          "nodeLineageTag": "1c4c0a5e-9439-45ec-8c2f-730647698218",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 30
+        },
+        {
+          "location": {
+            "x": 2651.7025654102608,
+            "y": 24256.911044938002
+          },
+          "nodeIndex": "Warehouse Place",
+          "nodeLineageTag": "739e04bb-30a4-45df-8248-d8dd12739d3f",
+          "size": {
+            "height": 255.03530252269684,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 2469.7899534900075,
+            "y": 21834.504662164458
+          },
+          "nodeIndex": "Client Quote",
+          "nodeLineageTag": "a7913786-5216-4a08-ab09-c5352d6aff29",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 2103.5769951004522,
+            "y": 21821.688720837672
+          },
+          "nodeIndex": "Client Quote Line",
+          "nodeLineageTag": "19d73671-55ef-44bb-8be6-13c182798031",
+          "size": {
+            "height": 290,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1273.8377040231951,
+            "y": 22872.173027421708
+          },
+          "nodeIndex": "Manufacturer",
+          "nodeLineageTag": "601371d7-5235-49e5-b5a5-8ad142b84801",
+          "size": {
+            "height": 311.4144705040294,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 2650.2990135892614,
+            "y": 24858.161477508682
+          },
+          "nodeIndex": "Packing Slip",
+          "nodeLineageTag": "139bfbe8-073f-4dc1-b3f8-2b795f3afbc7",
+          "size": {
+            "height": 284.61646108278546,
+            "width": 234
+          },
+          "zIndex": 31
+        },
+        {
+          "location": {
+            "x": 3604.76624210454,
+            "y": 22609.163081485327
+          },
+          "nodeIndex": "Order Type",
+          "nodeLineageTag": "46a5b323-3938-44d4-a290-dd9cf1b6c656",
+          "size": {
+            "height": 156.16479849021835,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1243.5310657244665,
+            "y": 22075.85485250585
+          },
+          "nodeIndex": "Asset Types",
+          "nodeLineageTag": "394e39d3-6937-4a4d-843f-7ce8a2ae12f6",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1015.3252333861885,
+            "y": 23497.0894938619
+          },
+          "nodeIndex": "AvailableInventory",
+          "nodeLineageTag": "832edfc6-65a9-4195-b629-23a338c4c2cc",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 3002.8164575215114,
+            "y": 23018.0840220194
+          },
+          "nodeIndex": "Choices",
+          "nodeLineageTag": "0ad163a8-fe92-4cf4-a20d-2f550c470fdb",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 3588.9618276204005,
+            "y": 22259.812655917987
+          },
+          "nodeIndex": "Client PO",
+          "nodeLineageTag": "cd0f3670-819f-470f-9bf5-3e4d8ba01e64",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 25
+        },
+        {
+          "location": {
+            "x": 3330.1298056733367,
+            "y": 22252.847192630044
+          },
+          "nodeIndex": "Client Project",
+          "nodeLineageTag": "47be2f3c-13a4-426a-9bac-f5c7fba6e165",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 29
+        },
+        {
+          "location": {
+            "x": 3466.4605701348296,
+            "y": 22031.914474322435
+          },
+          "nodeIndex": "Client Reference Number",
+          "nodeLineageTag": "5a84fa52-4989-480a-8c68-14cf992b9e9c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 760.79940255311,
+            "y": 23494.206775624756
+          },
+          "nodeIndex": "OnHandCAL",
+          "nodeLineageTag": "9693a709-6168-4797-ba75-9380d00ccb8f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 2306.2617204914568,
+            "y": 24027.0523267988
+          },
+          "nodeIndex": "Owner",
+          "nodeLineageTag": "598bdcaf-8845-496e-8403-b495accc8d46",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 2764.1985192773473,
+            "y": 21898.412674879022
+          },
+          "nodeIndex": "Requests",
+          "nodeLineageTag": "86c8e59e-0d23-499a-a2dc-1916ab88c2d1",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 2651.5276638885725,
+            "y": 24532.479282616074
+          },
+          "nodeIndex": "Return Waybills",
+          "nodeLineageTag": "fe9a15e7-de18-4792-887c-42ac153d5d4c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1244.2975400904527,
+            "y": 22479.052603478078
+          },
+          "nodeIndex": "Tax Codes",
+          "nodeLineageTag": "2c2c618c-02a3-4a1d-bacf-782eaf2e0fb6",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 3279.611227189745,
+            "y": 23491.873437399729
+          },
+          "nodeIndex": "Warehouse Inventory Audit",
+          "nodeLineageTag": "98b973df-289d-467c-8dc1-5a0ba5a3309f",
+          "size": {
+            "height": 429.498328734634,
+            "width": 234
+          },
+          "zIndex": 23
+        },
+        {
+          "location": {
+            "x": 3330.4601700218341,
+            "y": 22611.823540359139
+          },
+          "nodeIndex": "Is QCC Required",
+          "nodeLineageTag": "5bd1edbe-315d-4c21-9e6d-e986b781ab8e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 26
+        },
+        {
+          "location": {
+            "x": 3474.8085635537213,
+            "y": 22846.310577324744
+          },
+          "nodeIndex": "Scotia Task Number",
+          "nodeLineageTag": "ddab72f7-9d92-4c3f-a5cd-431955598ba6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 49.590342827053796,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

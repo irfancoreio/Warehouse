@@ -1,0 +1,82 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Warehouse Place","Company","Warehouse Inventory","Transaction Details","Product Model","Client Transactions","Warehouse Details","Client Quote","Client Quote Line","Webroot","Packing Slip Detail","Model category","Choices","Order Type","Client Reference Number","Client Project","Client PO","Requests","Warehouse Inventory Audit","Is QCC Required","Scotia Task Number"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","WebModelingEdit","DevMode"]
+
+annotation __LastRPTime = 134039796082055685
+
+ref table DateTableTemplate_b7730f45-4e43-4d2e-ad4d-cdadef74c2ea
+ref table Company
+ref table 'Warehouse Inventory'
+ref table LocalDateTable_fc593140-7274-4266-aa3f-00082ab3999b
+ref table 'Transaction Details'
+ref table LocalDateTable_3039cc46-a1cc-4a45-81ce-b74600bcf54e
+ref table LocalDateTable_eae3b3d5-06c0-4bb0-8fc4-a973fc5b585c
+ref table 'Product Model'
+ref table 'Client Transactions'
+ref table LocalDateTable_8c6475cb-895d-4e44-b983-b9d942c93f1c
+ref table LocalDateTable_6980c6c6-4d4a-4a7f-9331-df840cac95b3
+ref table 'Warehouse Details'
+ref table LocalDateTable_1fe7e9f3-f17e-4521-8dce-ad09da6e7f2f
+ref table LocalDateTable_40593e67-71c6-4428-b92b-25f86242fee9
+ref table 'Packing Slip Detail'
+ref table LocalDateTable_358385f1-985a-430c-b7a3-8737ab8a2115
+ref table LocalDateTable_da86efae-630c-4e4f-91e1-d8c45ebde121
+ref table 'Model category'
+ref table LocalDateTable_57c51b72-76e4-4146-ab10-ffcbd970e45b
+ref table LocalDateTable_c2137619-3fe2-43ff-99f4-12597dcd404d
+ref table OnHandInventory
+ref table CommitedInventory
+ref table 'Apple Sales'
+ref table 'Warehouse Place'
+ref table LocalDateTable_d3b01575-a827-414c-bc48-3dff5fc83cd5
+ref table 'Client Quote'
+ref table LocalDateTable_6f4fc8d5-c8f7-46cc-afe4-bdcf9a85a8ed
+ref table LocalDateTable_d53f0be6-5efc-4420-9fdb-ea5ca2a5e2aa
+ref table LocalDateTable_620c5153-ec85-4dc6-b207-e74c15f16820
+ref table LocalDateTable_ff7d4f54-0ca1-443a-91d1-ca332769c220
+ref table LocalDateTable_3a10864a-630f-4cd3-8b99-9c61ca316164
+ref table 'Client Quote Line'
+ref table LocalDateTable_f3383c14-05b8-4b5d-8262-36db2a3f4625
+ref table LocalDateTable_86a56fa1-6228-4811-9bc6-7c91a4e8731c
+ref table LocalDateTable_1d513955-beea-4381-a7bb-c1c54dfd3c57
+ref table Manufacturer
+ref table 'Packing Slip'
+ref table Choices
+ref table 'Asset Types'
+ref table 'Tax Codes'
+ref table AvailableInventory
+ref table 'Return Waybills'
+ref table LocalDateTable_888a6b0e-fc6d-4c23-8b97-0d5acecc197e
+ref table Owner
+ref table LocalDateTable_8faeaa06-1322-40ce-bb8e-86d0e19aab32
+ref table 'Client Project'
+ref table LocalDateTable_ed49720e-627a-4ef7-8658-76715f666fa6
+ref table 'Client PO'
+ref table LocalDateTable_f906928e-8891-4763-a7fe-50156a165048
+ref table LocalDateTable_634ec5c9-2206-4caa-b922-1e467fac12a6
+ref table Requests
+ref table LocalDateTable_35ac2e10-8c49-4b86-be82-1a310ba5cabf
+ref table 'Order Type'
+ref table 'Client Reference Number'
+ref table OnHandCAL
+ref table 'Warehouse Inventory Audit'
+ref table LocalDateTable_3eef427e-3da7-4744-87f2-4f3b35326b15
+ref table LocalDateTable_629b0582-c15f-4ebe-b3a0-6d0cb1d1b5e9
+ref table 'Is QCC Required'
+ref table LocalDateTable_9ab1519f-241c-4319-9512-3a8b1ec586e4
+ref table 'Scotia Task Number'
+ref table LocalDateTable_d1cead42-d397-4620-b294-627e06ded606
+
+ref cultureInfo en-US
+

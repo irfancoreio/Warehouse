@@ -1,0 +1,208 @@
+table 'Packing Slip Detail'
+	lineageTag: d5076d13-c831-48bc-b654-7988ee995d25
+
+	column 'RFS number'
+		dataType: string
+		lineageTag: 0c062aee-c911-490a-aeb0-9a708f9aaef3
+		summarizeBy: none
+		sourceColumn: RFS number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Way bill number'
+		dataType: string
+		lineageTag: f303e074-ea8e-4244-859e-9a480ac23625
+		summarizeBy: none
+		sourceColumn: Way bill number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mod count'
+		dataType: int64
+		formatString: 0
+		lineageTag: f73be1df-e593-4131-bf07-a1b2c7545730
+		summarizeBy: none
+		sourceColumn: Mod count
+
+		annotation SummarizationSetBy = User
+
+	column Weight
+		dataType: int64
+		formatString: 0
+		lineageTag: 78910e40-5227-4e05-9a24-31e95c3eb465
+		summarizeBy: sum
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SN task number'
+		dataType: string
+		lineageTag: b2d5ec5d-ed1d-4fa4-a5bc-c2e92c134820
+		summarizeBy: none
+		sourceColumn: SN task number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 568a2495-744d-4129-a0bc-c2b9a2534db5
+		summarizeBy: none
+		sourceColumn: Updated on
+
+		variation Variation
+			isDefault
+			relationship: c3b23bc2-abdf-41ed-8c25-217a53f4aa1c
+			defaultHierarchy: LocalDateTable_358385f1-985a-430c-b7a3-8737ab8a2115.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tags
+		dataType: string
+		lineageTag: 8541d431-2dc5-4797-94ed-c19e13733da6
+		summarizeBy: none
+		sourceColumn: Tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Packing slip number'
+		dataType: string
+		lineageTag: 1e5ddfa3-d640-4018-a93f-0d8a04936ee9
+		summarizeBy: none
+		sourceColumn: Packing slip number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number
+		dataType: string
+		lineageTag: e0a37cd6-fca5-4dc7-ba23-36834326b76a
+		summarizeBy: none
+		sourceColumn: Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys ID'
+		dataType: string
+		isKey
+		lineageTag: 4bb8089b-93c4-465f-92c8-17374fe006f2
+		summarizeBy: none
+		sourceColumn: Sys ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Freight charge'
+		dataType: string
+		lineageTag: 0f9d733e-147d-4da9-aaf8-509531fa7a7d
+		summarizeBy: none
+		sourceColumn: Freight charge
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated by'
+		dataType: string
+		lineageTag: bb4b3b8f-7529-40dc-89bd-5d5eb706b9ba
+		summarizeBy: none
+		sourceColumn: Updated by
+
+		annotation SummarizationSetBy = Automatic
+
+	column Courier
+		dataType: string
+		lineageTag: 107c0213-7f0c-4e00-b415-c44a52fd3a76
+		summarizeBy: none
+		sourceColumn: Courier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3988aea2-ace0-4519-88dc-3cf287fb541e
+		summarizeBy: none
+		sourceColumn: Created on
+
+		variation Variation
+			isDefault
+			relationship: 7212fd3c-61f5-4deb-bf3b-d791b258d304
+			defaultHierarchy: LocalDateTable_da86efae-630c-4e4f-91e1-d8c45ebde121.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transit number'
+		dataType: string
+		lineageTag: c486a6fb-79ce-4c78-ba82-bdccae01d527
+		summarizeBy: none
+		sourceColumn: Transit number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client transaction'
+		dataType: string
+		lineageTag: 9b4e91fb-756d-4d57-8fd9-c76d6ec110fa
+		summarizeBy: none
+		sourceColumn: Client transaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of cartons'
+		dataType: int64
+		formatString: 0
+		lineageTag: 616a66ad-3591-4607-a49e-e0ca06df215c
+		summarizeBy: none
+		sourceColumn: Number of cartons
+
+		annotation SummarizationSetBy = User
+
+	column 'Order type'
+		dataType: string
+		lineageTag: 8ae414d9-aae5-4645-95dd-6a7dbe5fe89a
+		summarizeBy: none
+		sourceColumn: Order type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created by'
+		dataType: string
+		lineageTag: 0e3713f4-baf8-4da7-850c-0c4fbad9e863
+		summarizeBy: none
+		sourceColumn: Created by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Detail'
+		dataType: string
+		lineageTag: 73d91ee2-554e-4580-832b-7299a1377b30
+		summarizeBy: none
+		sourceColumn: Transaction Detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Packing Slip' = LEFT('Packing Slip Detail'[Packing slip number], 10)
+		lineageTag: c670c52d-6fcd-4a4f-a5ad-275468b0c025
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Packing Slip Detail' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "x_mia_warehouse_co_packing_slip_detail?sysparm_exclude_reference_link=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result2" = Table.ExpandRecordColumn(#"Expanded result", "result", {"rfs_number", "way_bill_number", "sys_mod_count", "weight", "sn_task_number", "sys_updated_on", "sys_tags", "packing_slip_number", "number", "sys_id", "freight_charge", "sys_updated_by", "courier", "sys_created_on", "transit_number", "client_transaction", "number_of_cartons", "order_type", "sys_created_by", "transaction_detail"}, {"result.rfs_number", "result.way_bill_number", "result.sys_mod_count", "result.weight", "result.sn_task_number", "result.sys_updated_on", "result.sys_tags", "result.packing_slip_number", "result.number", "result.sys_id", "result.freight_charge", "result.sys_updated_by", "result.courier", "result.sys_created_on", "result.transit_number", "result.client_transaction", "result.number_of_cartons", "result.order_type", "result.sys_created_by", "result.transaction_detail"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Expanded result2", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Blank Rows",{{"result.rfs_number", type text}, {"result.way_bill_number", type text}, {"result.sys_mod_count", Int64.Type}, {"result.weight", type text}, {"result.sn_task_number", type any}, {"result.sys_updated_on", type datetime}, {"result.sys_tags", type any}, {"result.packing_slip_number", type text}, {"result.number", type text}, {"result.sys_id", type text}, {"result.freight_charge", type any}, {"result.sys_updated_by", type text}, {"result.courier", type text}, {"result.sys_created_on", type datetime}, {"result.transit_number", Int64.Type}, {"result.client_transaction", type text}, {"result.number_of_cartons", Int64.Type}, {"result.order_type", type text}, {"result.sys_created_by", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.rfs_number", "RFS number"}, {"result.way_bill_number", "Way bill number"}, {"result.weight", "Weight"}, {"result.sn_task_number", "SN task number"}, {"result.packing_slip_number", "Packing slip number"}, {"result.number", "Number"}, {"result.sys_id", "Sys ID"}, {"result.freight_charge", "Freight charge"}, {"result.courier", "Courier"}, {"result.transit_number", "Transit number"}, {"result.client_transaction", "Client transaction"}, {"result.number_of_cartons", "Number of cartons"}, {"result.order_type", "Order type"}, {"result.sys_created_on", "Created on"}, {"result.sys_created_by", "Created by"}, {"result.sys_mod_count", "Mod count"}, {"result.sys_tags", "Tags"}, {"result.sys_updated_by", "Updated by"}, {"result.sys_updated_on", "Updated on"}, {"result.transaction_detail", "Transaction Detail"}}),
+				    Custom1 = Table.SelectRows(#"Renamed Columns", each ([Weight] <> "1ZW9A789DK34305437" and [Weight] <> "na")),
+				    #"Changed Type1" = Table.TransformColumnTypes(Custom1,{{"Weight", Int64.Type}, {"Transit number", type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type1","",null,Replacer.ReplaceValue,{"Transit number"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","","",Replacer.ReplaceValue,{"Transit number"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1",""" """,null,Replacer.ReplaceValue,{"Transit number"})
+				in
+				    #"Replaced Value2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

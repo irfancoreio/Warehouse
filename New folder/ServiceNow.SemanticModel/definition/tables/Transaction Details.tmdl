@@ -1,0 +1,236 @@
+table 'Transaction Details'
+	lineageTag: d903a314-bd91-49ad-b23b-82a39ae610f3
+
+	column Parent
+		dataType: string
+		lineageTag: 93ff99e3-a1c1-4b43-b2d2-34de071d3504
+		summarizeBy: none
+		sourceColumn: Parent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vendor SKU'
+		dataType: string
+		lineageTag: 315062d3-b714-4480-b876-604096d566b2
+		summarizeBy: none
+		sourceColumn: Vendor SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Direct Ship'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cf90252a-35c6-41ab-81b8-dbd6b1275e95
+		summarizeBy: none
+		sourceColumn: Direct Ship
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: f8caa7ae-14a1-455d-9314-19deebc58b22
+		summarizeBy: none
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = User
+
+	column 'Mod count'
+		dataType: int64
+		formatString: 0
+		lineageTag: f6a63e6b-52c7-40a9-8505-5760e407c6a7
+		summarizeBy: none
+		sourceColumn: Mod count
+
+		annotation SummarizationSetBy = User
+
+	column Active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ea282b49-7ae3-476b-bb0c-4aa5a747300b
+		summarizeBy: none
+		sourceColumn: Active
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0302f487-9f3f-4786-b98b-9bd5347ca4e6
+		summarizeBy: none
+		sourceColumn: Updated on
+
+		variation Variation
+			isDefault
+			relationship: d64055d9-11a7-4fab-a109-9f1b4a3afcbe
+			defaultHierarchy: LocalDateTable_3039cc46-a1cc-4a45-81ce-b74600bcf54e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tags
+		dataType: string
+		lineageTag: ea673ae8-a482-47a9-9e92-7af119444c14
+		summarizeBy: none
+		sourceColumn: Tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Received Quantity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9993ef28-a2cb-4b57-aad5-4cb1517a8034
+		summarizeBy: none
+		sourceColumn: Received Quantity
+
+		annotation SummarizationSetBy = User
+
+	column 'Sale Price'
+		dataType: double
+		lineageTag: ab5222f4-0cbf-4409-a10f-f1619a37c602
+		summarizeBy: none
+		sourceColumn: Sale Price
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Vendor Terms'
+		dataType: string
+		lineageTag: e93ee898-0cbe-44d5-9113-9790027489b8
+		summarizeBy: none
+		sourceColumn: Vendor Terms
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number
+		dataType: string
+		lineageTag: 00e1a442-5939-447a-ae03-360bf901b77f
+		summarizeBy: none
+		sourceColumn: Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys Id'
+		dataType: string
+		lineageTag: 63102236-da1d-42fe-8f93-535bb7b7c1ac
+		summarizeBy: none
+		sourceColumn: Sys Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated by'
+		dataType: string
+		lineageTag: 2e644c26-5b55-48ab-9086-e9ee18b02d6d
+		summarizeBy: none
+		sourceColumn: Updated by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Order'
+		dataType: string
+		lineageTag: 8a256ae9-a321-47a5-b19d-8cfe043ff324
+		summarizeBy: none
+		sourceColumn: Purchase Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created on'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: eff81ad8-583f-462a-9f13-25e7c4e473dc
+		summarizeBy: none
+		sourceColumn: Created on
+
+		variation Variation
+			isDefault
+			relationship: 5f2f0560-acfe-4f61-85be-adb9d7ddf0cf
+			defaultHierarchy: LocalDateTable_eae3b3d5-06c0-4bb0-8fc4-a973fc5b585c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Vendor
+		dataType: string
+		lineageTag: fdbaa1af-4ba8-4fcc-9600-b67fe74e1cb3
+		summarizeBy: none
+		sourceColumn: Vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purchase Order Line'
+		dataType: string
+		lineageTag: 9b546bb1-99e1-45d5-af4f-667fad25fdda
+		summarizeBy: none
+		sourceColumn: Purchase Order Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domain
+		dataType: string
+		lineageTag: ec5b9328-f35f-43c9-9e4a-8ab05f8080ea
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vendor Price'
+		dataType: int64
+		formatString: 0
+		lineageTag: b41d08a5-6491-4623-8de9-1d23e9bef8a4
+		summarizeBy: none
+		sourceColumn: Vendor Price
+
+		annotation SummarizationSetBy = User
+
+	column 'Client Transaction'
+		dataType: string
+		lineageTag: 91495e93-5671-4cd3-b399-2b142328bdba
+		summarizeBy: none
+		sourceColumn: Client Transaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created by'
+		dataType: string
+		lineageTag: d3511f68-88d6-4215-9581-c442e796b62a
+		summarizeBy: none
+		sourceColumn: Created by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Model'
+		dataType: string
+		lineageTag: 6750bcf5-6234-4ae0-a492-b6809992093c
+		summarizeBy: none
+		sourceColumn: Product Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductWarehouse = RELATED('Product Model'[Model Number]) & RELATED('Client Transactions'[Warehouse])
+		lineageTag: 5d82d3bc-cb44-4a6a-baac-d4ad443a4028
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Transaction Details' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "x_mia_warehouse_co_transaction_detail?sysparm_display_value=false&sysparm_exclude_reference_link=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"parent", "vendor_sku", "direct_ship", "quantity", "sys_mod_count", "active", "sys_updated_on", "sys_domain_path", "sys_tags", "received_quantity", "sale_price", "vendor_terms", "number", "sys_id", "sys_updated_by", "purchase_order", "sys_created_on", "vendor", "purchase_order_line", "sys_domain", "vendor_price", "client_transaction", "sys_created_by", "product_model"}, {"result.parent", "result.vendor_sku", "result.direct_ship", "result.quantity", "result.sys_mod_count", "result.active", "result.sys_updated_on", "result.sys_domain_path", "result.sys_tags", "result.received_quantity", "result.sale_price", "result.vendor_terms", "result.number", "result.sys_id", "result.sys_updated_by", "result.purchase_order", "result.sys_created_on", "result.vendor", "result.purchase_order_line", "result.sys_domain", "result.vendor_price", "result.client_transaction", "result.sys_created_by", "result.product_model"}),
+				  #"Removed blank rows" = Table.SelectRows(#"Expanded result1", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed blank rows",{{"result.parent", type text}, {"result.vendor_sku", type text}, {"result.direct_ship", type logical}, {"result.quantity", Int64.Type}, {"result.sys_mod_count", Int64.Type}, {"result.active", type logical}, {"result.sys_updated_on", type datetime}, {"result.sys_domain_path", type text}, {"result.sys_tags", type any}, {"result.received_quantity", Int64.Type}, {"result.sale_price", type number}, {"result.vendor_terms", type text}, {"result.number", type text}, {"result.sys_id", type text}, {"result.sys_updated_by", type text}, {"result.purchase_order", type text}, {"result.sys_created_on", type datetime}, {"result.vendor", type text}, {"result.purchase_order_line", type text}, {"result.sys_domain", type text}, {"result.vendor_price", Int64.Type}, {"result.client_transaction", type text}, {"result.sys_created_by", type text}, {"result.product_model", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.parent", "Parent"}, {"result.vendor_sku", "Vendor SKU"}, {"result.direct_ship", "Direct Ship"}, {"result.quantity", "Quantity"}, {"result.active", "Active"}, {"result.received_quantity", "Received Quantity"}, {"result.sale_price", "Sale Price"}, {"result.vendor_terms", "Vendor Terms"}, {"result.number", "Number"}, {"result.sys_id", "Sys Id"}, {"result.purchase_order", "Purchase Order"}, {"result.vendor", "Vendor"}, {"result.purchase_order_line", "Purchase Order Line"}, {"result.sys_domain", "Domain"}, {"result.vendor_price", "Vendor Price"}, {"result.client_transaction", "Client Transaction"}, {"result.product_model", "Product Model"}, {"result.sys_created_by", "Created by"}, {"result.sys_created_on", "Created on"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"result.sys_domain_path"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"result.sys_mod_count", "Mod count"}, {"result.sys_tags", "Tags"}, {"result.sys_updated_by", "Updated by"}, {"result.sys_updated_on", "Updated on"}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Renamed Columns1", {{"Created on", type date}})
+				in
+				    #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

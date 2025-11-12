@@ -1,0 +1,198 @@
+table Owner
+	lineageTag: 598bdcaf-8845-496e-8403-b495accc8d46
+
+	column Country
+		lineageTag: 2609ae60-fb2b-4225-b0b9-cb18779e3c97
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[Country]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.parent'
+		lineageTag: 769ea24d-e931-4590-8040-6daffe66f28b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.parent]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.contact'
+		lineageTag: caf10e85-9847-4159-82df-7778e40e7cc8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.contact]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_domain.display_value'
+		lineageTag: 99055d2a-d3ff-4eb0-a62f-4018d9422147
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.sys_domain.display_value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_domain.link'
+		lineageTag: f2336f0b-ec26-4376-a415-3caf465a57b6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.sys_domain.link]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.state'
+		lineageTag: b239d390-0c21-4aed-86ee-bce40d81355a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.state]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.zip'
+		lineageTag: db35b472-f749-4046-b4f5-bd3f35c5e73c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.zip]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Active
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7b8d3a0f-4cb2-4ca2-ba3b-6555d5472407
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[Active]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.u_fax_phone_number'
+		lineageTag: bf186130-cbac-4f40-aa53-b388e4510f16
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.u_fax_phone_number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.phone'
+		lineageTag: 65b86420-5512-44ef-8e82-c0f7123312b1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.phone]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		lineageTag: f208b316-a7ac-4420-86e1-b47211a8daf8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.u_phone_number'
+		lineageTag: e7da7026-a93f-4b8e-97ef-1f54dfdb3b68
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.u_phone_number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.primary'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 143f1876-4497-472b-83a2-cc69d0453936
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.primary]
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		lineageTag: 6f39e9ae-eb3c-46ff-bec5-9be25b53dea3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[City]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hubspot company id'
+		lineageTag: 6965ec39-361c-4f03-be3a-43a25b990e30
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[Hubspot company id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.manufacturer'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 71ea6911-33b2-4b78-81bd-0ffe388ed93a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.manufacturer]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys ID'
+		lineageTag: 4e85fa00-ece4-4c0e-b790-71ee88e62ecf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[Sys ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.street'
+		lineageTag: 5d271ab1-acb4-4779-b8e2-349bdf303e3f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.street]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.vendor'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 51517ad3-af2b-4cd9-83e8-1e44476767fa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.vendor]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.u_cv_company_code'
+		lineageTag: c81ae2b4-6d7e-4e6c-9c9e-3243fa64e966
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.u_cv_company_code]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.vendor_type'
+		lineageTag: 5c70edb8-ae11-4a85-abd1-9beef70d64c7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.vendor_type]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.u_manufacturer_prefix'
+		lineageTag: 7e1d6963-f858-4c59-8317-40ce31cd1805
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.u_manufacturer_prefix]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.customer'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0baf4b17-f11d-4a3a-a192-1262bcf55694
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Company[result.customer]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Owner = calculated
+		mode: import
+		source = Company
+
+	annotation PBI_Id = 17ba2d6b0bc84cac9675ad69825c0267
+

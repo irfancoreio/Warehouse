@@ -1,0 +1,226 @@
+table 'Model category'
+	lineageTag: c47b659f-38c2-448b-9379-09191fce52e4
+
+	column 'Is product instance'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 58a084ec-15ca-487d-8ad5-0a74c8348607
+		summarizeBy: none
+		sourceColumn: Is product instance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Code
+		dataType: string
+		lineageTag: 0411c464-199a-4daa-97c4-e2af3633f0a6
+		summarizeBy: none
+		sourceColumn: Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Asset class'
+		dataType: string
+		lineageTag: 4c288ba8-8ce3-4a6b-b4e3-a3822c10955a
+		summarizeBy: none
+		sourceColumn: Asset class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mod count'
+		dataType: int64
+		formatString: 0
+		lineageTag: 21b58b8d-bef1-4bb1-a1a3-bcf9d88c5975
+		summarizeBy: sum
+		sourceColumn: Mod count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Allow pre allocation'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d874f7fa-69d0-41a4-b0ab-7e6ec68e7501
+		summarizeBy: none
+		sourceColumn: Allow pre allocation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7cb76550-3f5e-4a7a-878c-92fa8149e4ca
+		summarizeBy: none
+		sourceColumn: Updated on
+
+		variation Variation
+			isDefault
+			relationship: 15fa6aa2-63e6-4491-8328-325be7b2c260
+			defaultHierarchy: LocalDateTable_57c51b72-76e4-4146-ab10-ffcbd970e45b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tags
+		dataType: string
+		lineageTag: 515c3e87-a788-42b6-9a4c-499f4dae0168
+		summarizeBy: none
+		sourceColumn: Tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent category'
+		dataType: string
+		lineageTag: 2bdfeb4f-01be-4565-99bc-30812069cc5e
+		summarizeBy: none
+		sourceColumn: Parent category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Picture
+		dataType: string
+		lineageTag: 29285935-6b14-4cd6-995e-b5f8512a6aae
+		summarizeBy: none
+		sourceColumn: Picture
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys ID'
+		dataType: string
+		lineageTag: fdf53a99-ed4f-4190-b9c8-8aeb448779d4
+		summarizeBy: none
+		sourceColumn: Sys ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Enforce verification'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0762b740-447c-46dc-9ac6-a2c4763a6f2c
+		summarizeBy: none
+		sourceColumn: Enforce verification
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OOTB category'
+		dataType: string
+		lineageTag: a98cd713-1526-4e6c-833b-20db4d6ff97f
+		summarizeBy: none
+		sourceColumn: OOTB category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated by'
+		dataType: string
+		lineageTag: bc61d5f8-e78f-4438-bcbe-fac415565ea1
+		summarizeBy: none
+		sourceColumn: Updated by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Allow in bundle'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dd5d5171-fd95-4fa2-8ca9-9bfa9288a5ea
+		summarizeBy: none
+		sourceColumn: Allow in bundle
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 52772273-6405-4647-8edb-7be381ad840d
+		summarizeBy: none
+		sourceColumn: Created on
+
+		variation Variation
+			isDefault
+			relationship: efd4bf3b-98bc-4d6a-af98-cd9a143ce278
+			defaultHierarchy: LocalDateTable_c2137619-3fe2-43ff-99f4-12597dcd404d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domain
+		dataType: string
+		lineageTag: bf4db490-4db0-47b5-9a14-45cbfea02902
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: d4d50453-d6c0-415f-ac6c-c599826bdfb2
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.x_stave_fm_skills'
+		dataType: string
+		lineageTag: d1432d06-7b2d-4962-b8af-1b074a4769d3
+		summarizeBy: none
+		sourceColumn: result.x_stave_fm_skills
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product model class'
+		dataType: string
+		lineageTag: eab93fe1-e817-4d87-b59b-1add20e700ab
+		summarizeBy: none
+		sourceColumn: Product model class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Allow as master'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2b09009e-e243-4406-a26c-4bfea6b495cd
+		summarizeBy: none
+		sourceColumn: Allow as master
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bundle
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 35f8980d-d2a8-4c6d-8c29-d5c4e43acdc7
+		summarizeBy: none
+		sourceColumn: Bundle
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CMDB ci class'
+		dataType: string
+		lineageTag: bc901b2d-6d1a-4e90-beb7-47a91ce4532e
+		summarizeBy: none
+		sourceColumn: CMDB ci class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created by'
+		dataType: string
+		lineageTag: db4379c0-355a-4648-9d70-3a73026216e1
+		summarizeBy: none
+		sourceColumn: Created by
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Model category' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "cmdb_model_category?sysparm_exclude_reference_link=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"is_product_instance", "code", "asset_class", "sys_mod_count", "allow_pre_allocation", "sys_updated_on", "sys_domain_path", "sys_tags", "parent_cateogry", "picture", "sys_id", "enforce_verification", "ootb_category", "sys_updated_by", "allow_in_bundle", "sys_created_on", "sys_domain", "name", "x_stave_fm_skills", "product_model_class", "allow_as_master", "bundle", "cmdb_ci_class", "sys_created_by"}, {"result.is_product_instance", "result.code", "result.asset_class", "result.sys_mod_count", "result.allow_pre_allocation", "result.sys_updated_on", "result.sys_domain_path", "result.sys_tags", "result.parent_cateogry", "result.picture", "result.sys_id", "result.enforce_verification", "result.ootb_category", "result.sys_updated_by", "result.allow_in_bundle", "result.sys_created_on", "result.sys_domain", "result.name", "result.x_stave_fm_skills", "result.product_model_class", "result.allow_as_master", "result.bundle", "result.cmdb_ci_class", "result.sys_created_by"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Expanded result1", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Blank Rows",{{"result.is_product_instance", type logical}, {"result.code", type any}, {"result.asset_class", type text}, {"result.sys_mod_count", Int64.Type}, {"result.allow_pre_allocation", type logical}, {"result.sys_updated_on", type datetime}, {"result.sys_domain_path", type text}, {"result.sys_tags", type any}, {"result.parent_cateogry", type text}, {"result.picture", type any}, {"result.sys_id", type text}, {"result.enforce_verification", type logical}, {"result.ootb_category", type text}, {"result.sys_updated_by", type text}, {"result.allow_in_bundle", type logical}, {"result.sys_created_on", type datetime}, {"result.sys_domain", type text}, {"result.name", type text}, {"result.x_stave_fm_skills", type any}, {"result.product_model_class", type text}, {"result.allow_as_master", type logical}, {"result.bundle", type logical}, {"result.cmdb_ci_class", type text}, {"result.sys_created_by", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.is_product_instance", "Is product instance"}, {"result.code", "Code"}, {"result.asset_class", "Asset class"}, {"result.sys_mod_count", "Mod count"}, {"result.allow_pre_allocation", "Allow pre allocation"}, {"result.sys_updated_on", "Updated on"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"result.sys_domain_path"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"result.sys_tags", "Tags"}, {"result.parent_cateogry", "Parent category"}, {"result.picture", "Picture"}, {"result.sys_id", "Sys ID"}, {"result.enforce_verification", "Enforce verification"}, {"result.ootb_category", "OOTB category"}, {"result.sys_updated_by", "Updated by"}, {"result.allow_in_bundle", "Allow in bundle"}, {"result.sys_created_on", "Created on"}, {"result.sys_domain", "Domain"}, {"result.name", "Name"}, {"result.product_model_class", "Product model class"}, {"result.allow_as_master", "Allow as master"}, {"result.bundle", "Bundle"}, {"result.cmdb_ci_class", "CMDB ci class"}, {"result.sys_created_by", "Created by"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,225 @@
+table 'Warehouse Inventory'
+	lineageTag: 1c4c0a5e-9439-45ec-8c2f-730647698218
+
+	column 'PS batch number'
+		dataType: string
+		lineageTag: 0e24df97-17d9-4365-96b3-c41a5ad2a55c
+		summarizeBy: none
+		sourceColumn: PS batch number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bin
+		dataType: string
+		lineageTag: 80e80e6b-ff24-4ca8-a1b6-855274dd0457
+		summarizeBy: none
+		sourceColumn: Bin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number
+		dataType: string
+		lineageTag: f92793d7-2513-4ab0-a3c5-c2c0d6f21ec6
+		summarizeBy: none
+		sourceColumn: Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column SysId
+		dataType: string
+		lineageTag: d8856042-3eab-4ba4-873a-19f2b5db7d0d
+		summarizeBy: none
+		sourceColumn: SysId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hostname
+		dataType: string
+		lineageTag: 95c8adb3-d671-4eb7-b5f0-bdf754428590
+		summarizeBy: none
+		sourceColumn: Hostname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stockroom
+		dataType: string
+		lineageTag: 43cabe2a-0c53-4a07-b348-11330a023187
+		summarizeBy: none
+		sourceColumn: Stockroom
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MAC Address'
+		dataType: string
+		lineageTag: 7a078336-5a79-47fb-be44-cadb246cf1c1
+		summarizeBy: none
+		sourceColumn: MAC Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ddd516ef-9658-4dd8-9034-0370837c2785
+		summarizeBy: none
+		sourceColumn: Created On
+
+		variation Variation
+			isDefault
+			relationship: 2fb3a599-8d1f-4c13-9903-888608c4fe4d
+			defaultHierarchy: LocalDateTable_fc593140-7274-4266-aa3f-00082ab3999b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Domain
+		dataType: string
+		lineageTag: 9b7302ea-c59b-4af1-b54a-a41248c2dd32
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: bb2a9655-56c1-4a3b-8ef5-ca26ff5b9fca
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Detail'
+		dataType: string
+		lineageTag: 1e18cb87-7a74-4ff6-95d4-27a4001fb2d5
+		summarizeBy: none
+		sourceColumn: Transaction Detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Asset Tag'
+		dataType: string
+		lineageTag: d44f4fde-d569-4444-9a97-e38d5b2e852a
+		summarizeBy: none
+		sourceColumn: Asset Tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Computer Name'
+		dataType: string
+		lineageTag: 8bebe4eb-90ba-4c26-9022-d8d534a32fb1
+		summarizeBy: none
+		sourceColumn: Computer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 8369d566-c272-4409-a994-7c265f0e0a84
+		summarizeBy: none
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = User
+
+	column 'Serial Number'
+		dataType: string
+		lineageTag: e9ee1463-60e7-4c64-a781-75c2c293a695
+		summarizeBy: none
+		sourceColumn: Serial Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IP Address'
+		dataType: string
+		lineageTag: 7e5cc79e-41db-4fb7-837b-05d14193a0a9
+		summarizeBy: none
+		sourceColumn: IP Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Receiving Detail'
+		dataType: string
+		lineageTag: 7e901ef6-6299-4428-8aa7-f4966d7fb800
+		summarizeBy: none
+		sourceColumn: Receiving Detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'New Gateway'
+		dataType: string
+		lineageTag: e1b0343d-950c-4152-9a48-d0337848ca53
+		summarizeBy: none
+		sourceColumn: New Gateway
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ownership
+		dataType: string
+		lineageTag: 58c2bf1e-de79-4752-8aa2-1bf2fd9f025b
+		summarizeBy: none
+		sourceColumn: Ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Coreio Inventory'
+		dataType: string
+		lineageTag: 1778e9aa-8715-43ed-a166-7f2d699f4090
+		summarizeBy: none
+		sourceColumn: Coreio Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bench Number'
+		dataType: string
+		lineageTag: fe312b48-975a-4f31-92e9-6656d0389602
+		summarizeBy: none
+		sourceColumn: Bench Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Packing Slip Number' = IF (LEFT(RELATED('Warehouse Details'[PS Number]), 2) = "PS", RELATED('Warehouse Details'[PS Number]) & "-" & [PS batch number], "")
+		lineageTag: 05ba61fc-3f9e-4f4e-a95a-5f8ed6ddd6c2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductWarehouse = RELATED('Product Model'[Model Number]) & RELATED('Warehouse Place'[Name])
+		lineageTag: a866cba3-899b-40f7-a0e6-2679255fd45a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lexmark Asset Tag'
+		dataType: string
+		lineageTag: e181af7b-0c8b-4e7e-902a-90325546c627
+		summarizeBy: none
+		sourceColumn: Lexmark Asset Tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PS Number' = RELATED('Warehouse Details'[PS Number])
+		lineageTag: 3fd712a4-f88c-4f3f-8a32-ce5cda18f8e1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Warehouse Inventory' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "x_mia_warehouse_co_warehouse_inventory?sysparm_display_value=true&sysparm_exclude_reference_link=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"ps_batch_number", "bin", "number", "sys_id", "hostname", "stockroom", "mac_address", "sys_created_on", "sys_domain", "state", "transaction_detail", "asset_tag", "computer_name", "quantity", "serial_number", "ip_address", "receiving_detail", "new_gateway", "ownership", "coreio_inventory", "lexmark_asset_tag", "bench_number"}, {"result.ps_batch_number", "result.bin", "result.number", "result.sys_id", "result.hostname", "result.stockroom", "result.mac_address", "result.sys_created_on", "result.sys_domain", "result.state", "result.transaction_detail", "result.asset_tag", "result.computer_name", "result.quantity", "result.serial_number", "result.ip_address", "result.receiving_detail", "result.new_gateway", "result.ownership", "result.coreio_inventory", "result.lexmark_asset_tag", "result.bench_number"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Expanded result1", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Blank Rows",{{"result.ps_batch_number", type any}, {"result.bin", type text}, {"result.number", type text}, {"result.sys_id", type text}, {"result.hostname", type any}, {"result.stockroom", type text}, {"result.mac_address", type any}, {"result.sys_created_on", type datetime}, {"result.sys_domain", type text}, {"result.state", type text}, {"result.transaction_detail", type text}, {"result.asset_tag", type text}, {"result.computer_name", type any}, {"result.quantity", Int64.Type}, {"result.serial_number", type text}, {"result.ip_address", type any}, {"result.receiving_detail", type text}, {"result.new_gateway", type any}, {"result.ownership", type text}, {"result.coreio_inventory", type text}, {"result.bench_number", type any}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.bin", "Bin"}, {"result.number", "Number"}, {"result.sys_id", "SysId"}, {"result.hostname", "Hostname"}, {"result.stockroom", "Stockroom"}, {"result.mac_address", "MAC Address"}, {"result.sys_domain", "Domain"}, {"result.state", "State"}, {"result.transaction_detail", "Transaction Detail"}, {"result.asset_tag", "Asset Tag"}, {"result.computer_name", "Computer Name"}, {"result.quantity", "Quantity"}, {"result.serial_number", "Serial Number"}, {"result.ip_address", "IP Address"}, {"result.receiving_detail", "Receiving Detail"}, {"result.new_gateway", "New Gateway"}, {"result.ownership", "Ownership"}, {"result.coreio_inventory", "Coreio Inventory"}, {"result.bench_number", "Bench Number"}, {"result.ps_batch_number", "PS batch number"}, {"result.sys_created_on", "Created On"}, {"result.lexmark_asset_tag", "Lexmark Asset Tag"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Created On", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

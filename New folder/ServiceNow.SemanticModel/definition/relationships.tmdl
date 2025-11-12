@@ -1,0 +1,284 @@
+relationship 2fb3a599-8d1f-4c13-9903-888608c4fe4d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Warehouse Inventory'.'Created On'
+	toColumn: LocalDateTable_fc593140-7274-4266-aa3f-00082ab3999b.Date
+
+relationship d64055d9-11a7-4fab-a109-9f1b4a3afcbe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Transaction Details'.'Updated on'
+	toColumn: LocalDateTable_3039cc46-a1cc-4a45-81ce-b74600bcf54e.Date
+
+relationship 5f2f0560-acfe-4f61-85be-adb9d7ddf0cf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Transaction Details'.'Created on'
+	toColumn: LocalDateTable_eae3b3d5-06c0-4bb0-8fc4-a973fc5b585c.Date
+
+relationship f799506c-95e0-4308-8414-dfc06f4aacef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Transactions'.'Updated on'
+	toColumn: LocalDateTable_8c6475cb-895d-4e44-b983-b9d942c93f1c.Date
+
+relationship b6c78a2c-2e29-4879-8b7a-351e63905316
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Transactions'.'Created on'
+	toColumn: LocalDateTable_6980c6c6-4d4a-4a7f-9331-df840cac95b3.Date
+
+relationship 6131fd9e-a484-1f6d-3907-239ebd044fe3
+	fromColumn: 'Transaction Details'.'Product Model'
+	toColumn: 'Product Model'.'Sys ID'
+
+relationship f3f5a625-0f29-4245-b09f-dc4d8522db3a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Warehouse Details'.'Updated on'
+	toColumn: LocalDateTable_1fe7e9f3-f17e-4521-8dce-ad09da6e7f2f.Date
+
+relationship 74f29891-dd81-4e9b-a92e-2dd7a4f3603d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Warehouse Details'.'Created on'
+	toColumn: LocalDateTable_40593e67-71c6-4428-b92b-25f86242fee9.Date
+
+relationship c3b23bc2-abdf-41ed-8c25-217a53f4aa1c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Packing Slip Detail'.'Updated on'
+	toColumn: LocalDateTable_358385f1-985a-430c-b7a3-8737ab8a2115.Date
+
+relationship 7212fd3c-61f5-4deb-bf3b-d791b258d304
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Packing Slip Detail'.'Created on'
+	toColumn: LocalDateTable_da86efae-630c-4e4f-91e1-d8c45ebde121.Date
+
+relationship 15fa6aa2-63e6-4491-8328-325be7b2c260
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Model category'.'Updated on'
+	toColumn: LocalDateTable_57c51b72-76e4-4146-ab10-ffcbd970e45b.Date
+
+relationship efd4bf3b-98bc-4d6a-af98-cd9a143ce278
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Model category'.'Created on'
+	toColumn: LocalDateTable_c2137619-3fe2-43ff-99f4-12597dcd404d.Date
+
+relationship 7e267a80-40f0-c71b-89ef-904adcd0ea41
+	fromColumn: 'Product Model'.'Model Category'
+	toColumn: 'Model category'.'Sys ID'
+
+relationship 5e81fb86-452d-12fa-85f1-68c58defaf65
+	fromColumn: 'Transaction Details'.Vendor
+	toColumn: Company.'Sys ID'
+
+relationship f2ac853a-24aa-4a7b-bbf1-14b449ae0ec6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Warehouse Place'.'Created on'
+	toColumn: LocalDateTable_d3b01575-a827-414c-bc48-3dff5fc83cd5.Date
+
+relationship bab58ba9-8bcc-f9e1-2ada-ea1ac67cd745
+	fromColumn: 'Warehouse Inventory'.Stockroom
+	toColumn: 'Warehouse Place'.Name
+
+relationship 2d5388e9-ebe0-406a-81e7-401e29036787
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Quote'.'Date Created'
+	toColumn: LocalDateTable_6f4fc8d5-c8f7-46cc-afe4-bdcf9a85a8ed.Date
+
+relationship bc8207bc-569e-4c8e-9fcb-43aca057a4e5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Quote'.'result.sys_updated_on'
+	toColumn: LocalDateTable_d53f0be6-5efc-4420-9fdb-ea5ca2a5e2aa.Date
+
+relationship b1698a96-a0dc-49d4-b307-de59847f2cdc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Quote'.'result.sys_created_on'
+	toColumn: LocalDateTable_620c5153-ec85-4dc6-b207-e74c15f16820.Date
+
+relationship d8087f1b-113f-4c01-8d14-3d7c6a75f1f8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Quote'.'Date Expires'
+	toColumn: LocalDateTable_ff7d4f54-0ca1-443a-91d1-ca332769c220.Date
+
+relationship 6d524ace-a523-4b3a-8d28-e067b48bcd2f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Quote'.'Date Last Modified'
+	toColumn: LocalDateTable_3a10864a-630f-4cd3-8b99-9c61ca316164.Date
+
+relationship 99892c3d-f43f-4e29-90ce-64dd37f58043
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Quote Line'.'result.sys_updated_on'
+	toColumn: LocalDateTable_f3383c14-05b8-4b5d-8262-36db2a3f4625.Date
+
+relationship e3b667cc-afa3-4091-9892-07c3789673b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Quote Line'.'result.sys_created_on'
+	toColumn: LocalDateTable_86a56fa1-6228-4811-9bc6-7c91a4e8731c.Date
+
+relationship 8c115664-2865-457d-929b-4153f3f60f74
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Quote Line'.'Date Created'
+	toColumn: LocalDateTable_1d513955-beea-4381-a7bb-c1c54dfd3c57.Date
+
+relationship ae9ff04e-9821-1d30-5502-5b916f1399a0
+	fromColumn: 'Client Transactions'.Quote
+	toColumn: 'Client Quote'.'result.sys_id'
+
+relationship ce4abb0f-226a-0e3e-0df6-8d1ebcfaef12
+	fromColumn: 'Client Quote Line'.Quote
+	toColumn: 'Client Quote'.'result.sys_id'
+
+relationship 50d4f1d0-e61f-51ed-dcd8-30f5ad382e89
+	fromColumn: 'Warehouse Inventory'.'Receiving Detail'
+	toColumn: 'Warehouse Details'.Number
+
+relationship b457251f-60fa-7f96-849e-ca7f6287d9ad
+	fromColumn: 'Product Model'.Manufacturer
+	toColumn: Manufacturer.'Sys ID'
+
+relationship 5bb02dde-b61b-29aa-9517-2a9e7d4957dd
+	fromColumn: 'Warehouse Inventory'.'Transaction Detail'
+	toColumn: 'Transaction Details'.Number
+
+relationship 7b9ed1b1-bbd4-d14b-f6c7-a927432dec3b
+	fromColumn: 'Transaction Details'.'Client Transaction'
+	toColumn: 'Client Transactions'.'Sys ID'
+
+relationship ac30abce-f23e-aad4-e2bf-6e730b6b9b84
+	fromColumn: 'Warehouse Inventory'.ProductWarehouse
+	toColumn: CommitedInventory.ProductWarehouse
+
+relationship d7bf790c-e3a5-9927-ae27-9ac1ab885904
+	fromColumn: 'Product Model'.'Asset Type'
+	toColumn: 'Asset Types'.Value
+
+relationship 44eaf4e0-b6e0-4faa-0660-1b138ca05f30
+	fromColumn: 'Product Model'.'Tax Code Category'
+	toColumn: 'Tax Codes'.Value
+
+relationship 39e1fc5e-3753-4669-909f-aac8662966c5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Return Waybills'.'Ship Date'
+	toColumn: LocalDateTable_888a6b0e-fc6d-4c23-8b97-0d5acecc197e.Date
+
+relationship 48ef7982-7514-949b-8794-cbd45a97e982
+	fromColumn: 'Warehouse Inventory'.'PS Number'
+	toColumn: 'Return Waybills'.'Packing Slip'
+
+relationship e8c8a016-7e10-71b8-ce6e-84706637816c
+	fromColumn: 'Warehouse Place'.Company
+	toColumn: Owner.'Sys ID'
+
+relationship 80dd5046-d18f-44d3-8fb9-60bacd4f6ffb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Reference Number'.'Created On'
+	toColumn: LocalDateTable_8faeaa06-1322-40ce-bb8e-86d0e19aab32.Date
+
+relationship 10e2eab1-82dc-4bd4-b4f5-5b3d005d9a84
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client Project'.'Created On'
+	toColumn: LocalDateTable_ed49720e-627a-4ef7-8658-76715f666fa6.Date
+
+relationship aa89c741-43bc-4b25-a59e-a499b709d765
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Client PO'.'Created On'
+	toColumn: LocalDateTable_f906928e-8891-4763-a7fe-50156a165048.Date
+
+relationship 90e236d6-1133-4405-82f8-5ff4da9f3c9c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Order Type'.'Created On'
+	toColumn: LocalDateTable_634ec5c9-2206-4caa-b922-1e467fac12a6.Date
+
+relationship AutoDetected_726a1c0c-37df-489e-bd1e-8cc82be45d7c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Order Type'.Request
+	toColumn: 'Client Transactions'.Request
+
+relationship AutoDetected_9e641dd6-7f3c-4da2-a692-65877effa136
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Client Reference Number'.Request
+	toColumn: 'Client Transactions'.Request
+
+relationship AutoDetected_68e4c599-dabe-4731-8c05-8e9c7629d287
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Client Project'.Request
+	toColumn: 'Client Transactions'.Request
+
+relationship AutoDetected_93b263a9-beed-41a7-be0d-2a6a50f6e2b3
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Client PO'.Request
+	toColumn: 'Client Transactions'.Request
+
+relationship 474496ed-b586-4c88-b97f-b4a4621ad35e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Requests.'Created On'
+	toColumn: LocalDateTable_35ac2e10-8c49-4b86-be82-1a310ba5cabf.Date
+
+relationship 6ce7ffb0-8ca8-fef5-3525-7b1506ee39ee
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Requests.'Sys Id'
+	toColumn: 'Client Transactions'.'Sys ID'
+
+relationship d9ba3357-c07a-43e5-bbba-b2bf9a0bf6c4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Warehouse Inventory Audit'.'Created On'
+	toColumn: LocalDateTable_3eef427e-3da7-4744-87f2-4f3b35326b15.Date
+
+relationship 44f23af4-2716-56ad-6f56-1cc2f1879867
+	fromColumn: 'Warehouse Inventory Audit'.'Transaction Details'
+	toColumn: 'Transaction Details'.'Sys Id'
+
+relationship f161ecac-1f6f-6244-8dec-73c66ee96817
+	fromColumn: 'Warehouse Inventory Audit'.'Warehouse Detail'
+	toColumn: 'Warehouse Details'.'Sys Id'
+
+relationship a8ad9b70-2655-439d-fcc4-d13c137d431a
+	fromColumn: 'Warehouse Inventory Audit'.Warehouse
+	toColumn: 'Warehouse Place'.Sys_id
+
+relationship 1b48f995-4be7-d159-85a7-399330ecb4ed
+	fromColumn: 'Warehouse Inventory Audit'.'PS Number'
+	toColumn: 'Return Waybills'.'Packing Slip'
+
+relationship 377d5978-875e-42d3-b50a-dc8d570175c4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Packing Slip'.'Ship Date'
+	toColumn: LocalDateTable_629b0582-c15f-4ebe-b3a0-6d0cb1d1b5e9.Date
+
+relationship 9aafb086-0e26-dfac-3716-accb7256478b
+	fromColumn: 'Warehouse Inventory Audit'.'PS Number'
+	toColumn: 'Packing Slip'.'Packing Slip'
+
+relationship e123af73-eeae-64dc-155d-41354db73434
+	fromColumn: 'Warehouse Inventory'.'PS Number'
+	toColumn: 'Packing Slip'.'Packing Slip'
+
+relationship 8867f590-f22a-37c2-3751-0246b91e416b
+	fromColumn: 'Packing Slip Detail'.'Packing Slip'
+	toColumn: 'Packing Slip'.'Packing Slip'
+
+relationship d78588ad-c3d4-4c1b-bd48-e77a41a4ef8f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Is QCC Required'.'Created On'
+	toColumn: LocalDateTable_9ab1519f-241c-4319-9512-3a8b1ec586e4.Date
+
+relationship 820dfc6b-eb09-5236-93e7-022d35b9400f
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Is QCC Required'.Request
+	toColumn: 'Client Transactions'.Request
+
+relationship 9a036ce0-5530-40f1-2009-47ecb177dc2f
+	fromColumn: 'Warehouse Inventory'.ProductWarehouse
+	toColumn: OnHandInventory.ProductWarehouse
+
+relationship 165da3f5-46e0-4234-8fa1-d81b26b755a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Scotia Task Number'.'Created On'
+	toColumn: LocalDateTable_d1cead42-d397-4620-b294-627e06ded606.Date
+
+relationship AutoDetected_1321a28d-a302-4099-a6fb-94675c047d3b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Client Transactions'.Request
+	toColumn: 'Scotia Task Number'.Request
+

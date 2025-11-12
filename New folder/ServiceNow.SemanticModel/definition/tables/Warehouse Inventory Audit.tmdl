@@ -1,0 +1,141 @@
+table 'Warehouse Inventory Audit'
+	lineageTag: 98b973df-289d-467c-8dc1-5a0ba5a3309f
+
+	column 'Asset Tag'
+		dataType: string
+		lineageTag: 93d27449-fcbf-4aa7-81b3-79776c128870
+		summarizeBy: none
+		sourceColumn: Asset Tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 32cf8ac9-176e-4b60-992e-62a0f7173d17
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bin
+		dataType: string
+		lineageTag: 9df7cfc4-2f3c-4114-aeed-cc379a5fc227
+		summarizeBy: none
+		sourceColumn: Bin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origin
+		dataType: string
+		lineageTag: 283c5d67-1ec3-4593-aaf5-c146570acce1
+		summarizeBy: none
+		sourceColumn: Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Serial Number'
+		dataType: string
+		lineageTag: 7a15b70a-df97-415b-b5b5-65d2a6c5bfec
+		summarizeBy: none
+		sourceColumn: Serial Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inventory
+		dataType: string
+		lineageTag: f7789c46-ac27-486e-9c6e-e12543cb4589
+		summarizeBy: none
+		sourceColumn: Inventory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		lineageTag: c44ea630-6de4-440b-a194-ae77b01ad936
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys Id'
+		dataType: string
+		lineageTag: 80864a2e-8a98-47d4-9f7d-8f1095c1d02e
+		summarizeBy: none
+		sourceColumn: Sys Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ownership
+		dataType: string
+		lineageTag: 8b23c420-13bf-4748-880e-30a0a2c2f996
+		summarizeBy: none
+		sourceColumn: Ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c0aaec0f-eb6d-4838-b525-58af3967e80c
+		summarizeBy: none
+		sourceColumn: Created On
+
+		variation Variation
+			isDefault
+			relationship: d9ba3357-c07a-43e5-bbba-b2bf9a0bf6c4
+			defaultHierarchy: LocalDateTable_3eef427e-3da7-4744-87f2-4f3b35326b15.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Warehouse Detail'
+		dataType: string
+		lineageTag: f6d65c15-3a28-437f-8f16-8085eeb056bf
+		summarizeBy: none
+		sourceColumn: Warehouse Detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 362c2d0b-96c3-49ec-90f6-3e4d6a38d1d0
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Details'
+		dataType: string
+		lineageTag: aa98edde-8c3f-4679-ae8b-5ef07a2b8cd5
+		summarizeBy: none
+		sourceColumn: Transaction Details
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PS Number' = RELATED('Warehouse Details'[PS Number])
+		lineageTag: 61b5a983-a590-4b24-9213-634ce4e988f6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Warehouse Inventory Audit' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "x_mia_warehouse_co_inventory_audit?sysparm_exclude_reference_link=true&sysparm_query=ORDERBYDESCsys_created_on^stateINshipped,in_stock")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"asset_tag", "quantity", "bin", "origin", "sys_mod_count", "serial_number", "sys_updated_on", "inventory", "sys_tags", "warehouse", "sys_id", "sys_updated_by", "ownership", "sys_created_on", "warehouse_detail", "state", "sys_created_by", "transaction_detail"}, {"result.asset_tag", "result.quantity", "result.bin", "result.origin", "result.sys_mod_count", "result.serial_number", "result.sys_updated_on", "result.inventory", "result.sys_tags", "result.warehouse", "result.sys_id", "result.sys_updated_by", "result.ownership", "result.sys_created_on", "result.warehouse_detail", "result.state", "result.sys_created_by", "result.transaction_detail"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded result1",{{"result.asset_tag", type text}, {"result.quantity", Int64.Type}, {"result.bin", type any}, {"result.origin", type text}, {"result.sys_mod_count", Int64.Type}, {"result.serial_number", type text}, {"result.sys_updated_on", type datetime}, {"result.inventory", type text}, {"result.sys_tags", type any}, {"result.warehouse", type text}, {"result.sys_id", type text}, {"result.sys_updated_by", type text}, {"result.ownership", type text}, {"result.sys_created_on", type datetime}, {"result.warehouse_detail", type text}, {"result.state", type text}, {"result.sys_created_by", type text}, {"result.transaction_detail", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.asset_tag", "Asset Tag"}, {"result.quantity", "Quantity"}, {"result.bin", "Bin"}, {"result.origin", "Origin"}, {"result.serial_number", "Serial Number"}, {"result.inventory", "Inventory"}, {"result.warehouse", "Warehouse"}, {"result.sys_id", "Sys Id"}, {"result.ownership", "Ownership"}, {"result.sys_created_on", "Created On"}, {"result.warehouse_detail", "Warehouse Detail"}, {"result.state", "State"}, {"result.transaction_detail", "Transaction Details"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Created On", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{"result.sys_mod_count", "result.sys_updated_on", "result.sys_tags", "result.sys_updated_by", "result.sys_created_by"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

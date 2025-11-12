@@ -1,0 +1,193 @@
+table 'Apple Sales'
+	lineageTag: 5c3166a7-3674-4f1f-ac70-14b0a3cfc763
+
+	column 'Sales Location ID'
+		lineageTag: 92174f20-37e9-4572-8969-d708db316f17
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sales Location ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Apple Marketing Part number'
+		lineageTag: a23bf570-f3f4-4075-a19c-9b0910791921
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Apple Marketing Part number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'UPC Code'
+		lineageTag: 52272b47-b7b8-47d2-a39e-5e237dd1f132
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UPC Code]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'JAN Code'
+		lineageTag: 67fada24-6a34-4e19-aea5-5c44a2dbf07e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [JAN Code]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sell Through Sold Quantity'
+		lineageTag: 9d43dfbf-eaf6-4502-aac5-e5b1ba4e2696
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sell Through Sold Quantity]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sell Through Returned Quantity'
+		formatString: 0
+		lineageTag: 1b6b0d0f-8e0f-4d95-93cf-cd321497c23b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sell Through Returned Quantity]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Serial Numbers'
+		lineageTag: ea9855e7-404d-4a35-b4f4-f74b22a6bd09
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Serial Numbers]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Selling Price'
+		lineageTag: 2d026134-899d-43fe-8d90-2e9a1ec427bc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Unit Selling Price]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice No'
+		lineageTag: a12cdb45-68c7-44d5-bf03-95330787141f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Invoice No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Line Item No'
+		lineageTag: e925bdc1-3ba4-496e-9d8a-61ecf368b39b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Invoice Line Item No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		lineageTag: a1f619c7-5100-4b88-a0b1-059a32b48749
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Invoice Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Customer ID'
+		lineageTag: bb4b3d7c-b8e1-476f-8862-5d2dc3cf5d31
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [End Customer ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Customer Name'
+		lineageTag: 22e54d69-a8d6-441c-ab5d-909055a0c5db
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [End Customer Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Customer Address'
+		lineageTag: 7b977882-63d0-4799-84d8-e3c24a665f9d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [End Customer Address]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Customer City'
+		lineageTag: 0f388276-4b17-4386-8ccc-b95627b6b262
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [End Customer City]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Customer Province/State'
+		lineageTag: cd9051f9-b548-4f3e-a14a-0080d1bda0c3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [End Customer Province/State]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Customer Postal/Zip Code'
+		lineageTag: ec8c0215-408b-4908-85cd-1a536dca2eef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [End Customer Postal/Zip Code]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Customer Country'
+		lineageTag: 454056d8-7c2c-49e0-8d7c-2a8d34dc4a11
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [End Customer Country]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End Customer Type'
+		lineageTag: 0d67ef78-88ea-420e-a141-e09ed4b5e2b1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [End Customer Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Errors
+		lineageTag: 57dfe186-3014-490b-addd-239ffe2963f0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Errors]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Apple Sales' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS(
+						'Warehouse Inventory',
+						"Sales Location ID", "1615671",
+						"Apple Marketing Part number", "",
+						"UPC Code", "",
+						"JAN Code", "",
+						"Sell Through Sold Quantity", "",
+						"Sell Through Returned Quantity", 0,
+						"Serial Numbers", 'Warehouse Inventory'[Serial Number],
+						"Unit Selling Price", "",
+						"Invoice No", "",
+						"Invoice Line Item No", "",
+						"Invoice Date", "",
+						"End Customer ID", "",
+						"End Customer Name", "",
+						"End Customer Address", "",
+						"End Customer City", "",
+						"End Customer Province/State", "",
+						"End Customer Postal/Zip Code", "",
+						"End Customer Country", "",
+						"End Customer Type", "2L",
+						"Errors", ""
+					)
+
+	annotation PBI_Id = af3e30254642499c90135bbf86a8e743
+

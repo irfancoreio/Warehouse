@@ -1,0 +1,61 @@
+table Requests
+	lineageTag: 86c8e59e-0d23-499a-a2dc-1916ab88c2d1
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1f15dd4e-dc88-4cf2-ac7a-61503d2418f6
+		summarizeBy: none
+		sourceColumn: Created On
+
+		variation Variation
+			isDefault
+			relationship: 474496ed-b586-4c88-b97f-b4a4621ad35e
+			defaultHierarchy: LocalDateTable_35ac2e10-8c49-4b86-be82-1a310ba5cabf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Requested For'
+		dataType: string
+		lineageTag: e91413aa-224e-493d-85a6-ed1b9a215ec5
+		summarizeBy: none
+		sourceColumn: Requested For
+
+		annotation SummarizationSetBy = Automatic
+
+	column Request
+		dataType: string
+		lineageTag: e98063f6-5331-4d67-94a1-49d82a73b9c8
+		summarizeBy: none
+		sourceColumn: Request
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys Id'
+		dataType: string
+		lineageTag: 0c5d2181-75a7-4410-8f44-ba81e246a057
+		summarizeBy: none
+		sourceColumn: Sys Id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Requests = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "x_mia_warehouse_co_client_transaction?sysparm_query=ORDERBYDESCsys_created_on&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_fields=sys_id,request.sys_created_on,request.requested_for,request.number&sysparm_query_no_domain=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result2" = Table.ExpandRecordColumn(#"Expanded result", "result", {"sys_id", "request.sys_created_on", "request.requested_for", "request.number"}, {"result.sys_id", "result.request.sys_created_on", "result.request.requested_for", "result.request.number"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded result2",{{"result.request.sys_created_on", type datetime}, {"result.request.requested_for", type text}, {"result.request.number", type text}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"result.request.sys_created_on", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"result.request.sys_created_on", "Created On"}, {"result.request.requested_for", "Requested For"}, {"result.request.number", "Request"}, {"result.sys_id", "Sys Id"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

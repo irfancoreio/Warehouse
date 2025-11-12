@@ -1,0 +1,94 @@
+table Choices
+	lineageTag: 0ad163a8-fe92-4cf4-a20d-2f550c470fdb
+
+	column 'Dependent Value'
+		dataType: string
+		lineageTag: 0af602ed-124c-4bf8-b42d-c889916e4ebd
+		summarizeBy: none
+		sourceColumn: Dependent Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Synonyms
+		dataType: string
+		lineageTag: 8beb9765-0185-4033-b2c3-5856beb037b8
+		summarizeBy: none
+		sourceColumn: Synonyms
+
+		annotation SummarizationSetBy = Automatic
+
+	column Language
+		dataType: string
+		lineageTag: 66d555a0-0f87-46b7-a39b-31c4f92a4626
+		summarizeBy: none
+		sourceColumn: Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column Label
+		dataType: string
+		lineageTag: ea79811b-903a-445a-860d-7a88994b11f7
+		summarizeBy: none
+		sourceColumn: Label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys Id'
+		dataType: string
+		lineageTag: 4ae35d30-3e3a-4625-a531-3a59c2cdc81e
+		summarizeBy: none
+		sourceColumn: Sys Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inactive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b5b63025-7bba-401d-8b4b-4e03a73283e4
+		summarizeBy: none
+		sourceColumn: Inactive
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hint
+		dataType: string
+		lineageTag: b8eab5ef-eeec-44a0-9512-64c3f588c1df
+		summarizeBy: none
+		sourceColumn: Hint
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: string
+		lineageTag: 6b048393-9fb6-4a3b-b460-d9bc35bdb4b2
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Element
+		dataType: string
+		lineageTag: df8b2a4a-1d7a-4950-8819-4035bf399866
+		summarizeBy: none
+		sourceColumn: Element
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Choices = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "sys_choice?sysparm_query=element%3Du_product_tax_code_category_description%5EORelement%3Du_product_tax_code_category&sysparm_exclude_reference_link=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"dependent_value", "synonyms", "sys_mod_count", "language", "label", "sys_updated_on", "sys_domain_path", "sys_tags", "sequence", "sys_id", "inactive", "sys_updated_by", "sys_created_on", "hint", "sys_domain", "name", "value", "sys_created_by", "element"}, {"result.dependent_value", "result.synonyms", "result.sys_mod_count", "result.language", "result.label", "result.sys_updated_on", "result.sys_domain_path", "result.sys_tags", "result.sequence", "result.sys_id", "result.inactive", "result.sys_updated_by", "result.sys_created_on", "result.hint", "result.sys_domain", "result.name", "result.value", "result.sys_created_by", "result.element"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded result1",{{"result.dependent_value", type any}, {"result.synonyms", type any}, {"result.sys_mod_count", Int64.Type}, {"result.language", type text}, {"result.label", type text}, {"result.sys_updated_on", type datetime}, {"result.sys_domain_path", type text}, {"result.sys_tags", type any}, {"result.sequence", Int64.Type}, {"result.sys_id", type text}, {"result.inactive", type logical}, {"result.sys_updated_by", type text}, {"result.sys_created_on", type datetime}, {"result.hint", type text}, {"result.sys_domain", type text}, {"result.name", type text}, {"result.value", type text}, {"result.sys_created_by", type text}, {"result.element", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"result.sys_mod_count", "result.sys_updated_on", "result.sys_domain_path", "result.sys_tags", "result.sequence", "result.sys_updated_by", "result.sys_created_on", "result.sys_domain", "result.name", "result.sys_created_by"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"result.dependent_value", "Dependent Value"}, {"result.synonyms", "Synonyms"}, {"result.language", "Language"}, {"result.label", "Label"}, {"result.sys_id", "Sys Id"}, {"result.inactive", "Inactive"}, {"result.hint", "Hint"}, {"result.value", "Value"}, {"result.element", "Element"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,70 @@
+table 'Order Type'
+	lineageTag: 46a5b323-3938-44d4-a290-dd9cf1b6c656
+
+	column Question
+		dataType: string
+		lineageTag: b0bf431c-9d9d-4a9d-a914-6760e127b458
+		summarizeBy: none
+		sourceColumn: Question
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Type'
+		dataType: string
+		lineageTag: 39c87f6d-11db-483d-9e5f-1b8c8e08948c
+		summarizeBy: none
+		sourceColumn: Order Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column RITM
+		dataType: string
+		lineageTag: 88d35e06-a7fb-4064-a844-465a0a57ce2b
+		summarizeBy: none
+		sourceColumn: RITM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d8ea17e2-d218-4d53-831e-e9eda336f4bb
+		summarizeBy: none
+		sourceColumn: Created On
+
+		variation Variation
+			isDefault
+			relationship: 90e236d6-1133-4405-82f8-5ff4da9f3c9c
+			defaultHierarchy: LocalDateTable_634ec5c9-2206-4caa-b922-1e467fac12a6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Request
+		dataType: string
+		lineageTag: eaf2f964-7cf6-4503-a42b-9ad400193b97
+		summarizeBy: none
+		sourceColumn: Request
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Order Type' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "sc_item_option_mtom?sysparm_query=request_item.cat_item=D4675e7c13b83aa903631223eb3e45a2e^ORrequest_item.cat_item=af2132393b1eae503631223eb3e45a85^ORrequest_item.cat_item=a946d270db19b78083a85878dc9619cd^ORrequest_item.cat_item=23c3dabcdbd5b78083a85878dc96199b^ORrequest_item.cat_item=be51b884473316509b047fdc416d43d4^ORrequest_item.cat_item=38e96cb347a392509b047fdc416d4387^ORrequest_item.cat_item=23c3dabcdbd5b78083a85878dc96199b^sc_item_option.value!=NULL^ORDERBYDESCsys_created_on^sc_item_option.item_option_new=b94a14bb47d03610b2964f5b416d43a5&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_fields=request_item,request_item.request,sc_item_option.item_option_new.question_text,sc_item_option.value,sys_created_on")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result2" = Table.ExpandRecordColumn(#"Expanded result", "result", {"sc_item_option.item_option_new.question_text", "sc_item_option.value", "sys_created_on", "request_item.request", "request_item"}, {"result.sc_item_option.item_option_new.question_text", "result.sc_item_option.value", "result.sys_created_on", "result.request_item.request", "result.request_item"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded result2",{{"result.sc_item_option.item_option_new.question_text", type text}, {"result.sc_item_option.value", type text}, {"result.request_item", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.sc_item_option.item_option_new.question_text", "Question"}, {"result.sc_item_option.value", "Order Type"}, {"result.request_item", "RITM"}, {"result.sys_created_on", "Created On"}, {"result.request_item.request", "Request"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Created On", type datetime}}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type1",{{"Created On", type date}})
+				in
+				    #"Changed Type2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

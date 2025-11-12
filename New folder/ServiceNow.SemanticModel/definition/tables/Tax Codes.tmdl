@@ -1,0 +1,82 @@
+table 'Tax Codes'
+	lineageTag: 2c2c618c-02a3-4a1d-bacf-782eaf2e0fb6
+
+	column 'Dependent Value'
+		lineageTag: 3c873cc5-4e38-44fd-90e8-86e7a659e187
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Dependent Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Synonyms
+		lineageTag: 67a5c7a6-5a71-422a-852b-43b37be6c9fb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Synonyms]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Language
+		lineageTag: 08039f44-6ed4-45fc-8040-722637b29ff3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Language]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Label
+		lineageTag: 6a14f73b-1d0e-4563-8ee5-777eddd2a42a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Label]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys Id'
+		lineageTag: 75aa995b-daba-4804-9110-c436b0bb141f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Sys Id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inactive
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 19ddc2e9-3ece-4726-b88a-5134a6fc21eb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Inactive]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hint
+		lineageTag: 562a2439-0420-4b8a-9b64-231954f072c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Hint]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		lineageTag: 38e0c811-39c8-4a76-ae04-df8a92ad6b18
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Element
+		lineageTag: fb6b59ea-7e80-4d56-9462-72be393cad8d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Element]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tax Codes' = calculated
+		mode: import
+		source = calculatetable(Choices, 'Choices'[Element] = "u_product_tax_code_category")
+
+	annotation PBI_Id = dab8fbe1dae24aae83a30b97bf3e3b07
+

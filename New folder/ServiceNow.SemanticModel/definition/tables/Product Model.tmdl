@@ -1,0 +1,573 @@
+table 'Product Model'
+	lineageTag: f95df7c4-5b59-4564-ac24-d6db479c7633
+
+	column 'result.current_unit'
+		dataType: string
+		lineageTag: a80245c4-e85d-4a53-85a7-a572d7748f7a
+		summarizeBy: none
+		sourceColumn: result.current_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.energy_use'
+		dataType: string
+		lineageTag: ab3ec787-3f08-4dca-b070-79b8dcc1eb09
+		summarizeBy: none
+		sourceColumn: result.energy_use
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Asset Type'
+		dataType: string
+		lineageTag: 9564821b-08ee-4d96-aadc-75d865f2f909
+		summarizeBy: none
+		sourceColumn: Asset Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tax Code Category'
+		dataType: string
+		lineageTag: ec4bda80-cb9f-45a6-ba65-1eb3b5e06a8d
+		summarizeBy: none
+		sourceColumn: Tax Code Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.weight_decimal'
+		dataType: string
+		lineageTag: 6501683f-04e9-44d9-af82-870fd01999f1
+		summarizeBy: none
+		sourceColumn: result.weight_decimal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_updated_on'
+		dataType: string
+		lineageTag: 34b8e50e-ddf0-4ca9-833c-b918c5286441
+		summarizeBy: none
+		sourceColumn: result.sys_updated_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: e8018eff-efa3-442b-926f-1fa7b8f0da46
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.voltage_unit'
+		dataType: string
+		lineageTag: d618ea50-7794-4503-8f9a-4b9fae536172
+		summarizeBy: none
+		sourceColumn: result.voltage_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_updated_by'
+		dataType: string
+		lineageTag: c517560e-6d5f-41b6-a207-d711cb05971d
+		summarizeBy: none
+		sourceColumn: result.sys_updated_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.max_weight_capacity'
+		dataType: string
+		lineageTag: 0ba5bdd5-eb90-4db8-bfa4-a4d92152c434
+		summarizeBy: none
+		sourceColumn: result.max_weight_capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.dimensions_unit'
+		dataType: string
+		lineageTag: 9bcc2aed-d9d0-4f6c-b6b1-8ae6228f9771
+		summarizeBy: none
+		sourceColumn: result.dimensions_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_created_on'
+		dataType: string
+		lineageTag: cf96500b-1b6d-4925-bd3e-566a0d7130d2
+		summarizeBy: none
+		sourceColumn: result.sys_created_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domain
+		dataType: string
+		lineageTag: 0aa9d7bb-3db5-45a0-89a4-47162d2fcb84
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column Barcode
+		dataType: string
+		lineageTag: cd5cc673-31af-43a0-9c0d-7ac6579830e7
+		summarizeBy: none
+		sourceColumn: Barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.expected_lifetime_co2e'
+		dataType: string
+		lineageTag: 7e5e96f4-a70d-4aba-bf36-5650d4c328f9
+		summarizeBy: none
+		sourceColumn: result.expected_lifetime_co2e
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_created_by'
+		dataType: string
+		lineageTag: d3553470-a348-47d9-9a6c-15fa0c12d7a4
+		summarizeBy: none
+		sourceColumn: result.sys_created_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.height'
+		dataType: string
+		lineageTag: d5d614ca-e91f-4c66-a2b4-afb64eaf98f1
+		summarizeBy: none
+		sourceColumn: result.height
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Classification Code'
+		dataType: string
+		lineageTag: 3ab71816-b1cd-4109-a55b-9db16bbcc090
+		summarizeBy: none
+		sourceColumn: Classification Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.power_consumption'
+		dataType: string
+		lineageTag: 95c0ffeb-0cdc-4686-a5b3-354aef3e6cb5
+		summarizeBy: none
+		sourceColumn: result.power_consumption
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sla'
+		dataType: string
+		lineageTag: 208e78bc-a2c8-4ee5-8c31-e2dba72d32ff
+		summarizeBy: none
+		sourceColumn: result.sla
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.weight'
+		dataType: string
+		lineageTag: 59b9d46a-140a-45cf-98d5-e0bac677457d
+		summarizeBy: none
+		sourceColumn: result.weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Display Name'
+		dataType: string
+		lineageTag: 7eea7c07-c112-437f-af7a-313377993b50
+		summarizeBy: none
+		sourceColumn: Display Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.max_weight_capacity_unit'
+		dataType: string
+		lineageTag: efda3e87-ffeb-4fbe-8fa1-dea4f69ee13f
+		summarizeBy: none
+		sourceColumn: result.max_weight_capacity_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Asset tracking unit'
+		dataType: string
+		lineageTag: 99a7eb41-7fc8-47e9-ba7c-1354f142fabf
+		summarizeBy: none
+		sourceColumn: Asset tracking unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Volume
+		dataType: string
+		lineageTag: 36c92b86-4c47-4e4d-81e5-9dc9e84cd018
+		summarizeBy: none
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.energy_star'
+		dataType: string
+		lineageTag: ae09e27e-443f-42d9-826e-4acdca962ba2
+		summarizeBy: none
+		sourceColumn: result.energy_star
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Name'
+		dataType: string
+		lineageTag: 0ad24dad-c032-46ea-b8aa-378e6b7a6c99
+		summarizeBy: none
+		sourceColumn: Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.weight_unit'
+		dataType: string
+		lineageTag: 2593bc77-3453-4c02-b155-a8b377689eeb
+		summarizeBy: none
+		sourceColumn: result.weight_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.rack_units'
+		dataType: string
+		lineageTag: ef7cba35-5493-4aef-9cbc-3426a0673a3e
+		summarizeBy: none
+		sourceColumn: result.rack_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.power_unit'
+		dataType: string
+		lineageTag: 226a84bc-3e8d-485c-9b16-428a7bc81a1c
+		summarizeBy: none
+		sourceColumn: result.power_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.product_catalog_item'
+		dataType: string
+		lineageTag: 104dd81e-b153-493d-9ec1-129100b381c8
+		summarizeBy: none
+		sourceColumn: result.product_catalog_item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 59ea0c66-08c3-4527-8da7-b758cc63dcf0
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.life_cycle_stage'
+		dataType: string
+		lineageTag: 7bfe7fe7-adc3-43dd-8ca7-9dc68c119384
+		summarizeBy: none
+		sourceColumn: result.life_cycle_stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class
+		dataType: string
+		lineageTag: 90320b88-c2a2-4426-b889-1b99aadd90f6
+		summarizeBy: none
+		sourceColumn: Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.status'
+		dataType: string
+		lineageTag: 3e85e349-5d18-419a-bb37-31df30159e7e
+		summarizeBy: none
+		sourceColumn: result.status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 7e2c57cf-8e6e-4b6e-a531-16209cd42875
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.flow_rate'
+		dataType: string
+		lineageTag: 6817ad64-902c-46a3-a0c6-833c7f98bfcc
+		summarizeBy: none
+		sourceColumn: result.flow_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.unit_of_measure_system'
+		dataType: string
+		lineageTag: eac68872-cb4d-4693-8898-b3badd3aea87
+		summarizeBy: none
+		sourceColumn: result.unit_of_measure_system
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.description'
+		dataType: string
+		lineageTag: f8e88f53-3170-4650-a554-a557a660a298
+		summarizeBy: none
+		sourceColumn: result.description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Class Name'
+		dataType: string
+		lineageTag: 1d66948d-b46c-44cd-a74a-cfc522dd0ef7
+		summarizeBy: none
+		sourceColumn: Class Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manufacturer
+		dataType: string
+		lineageTag: 9ceee403-faef-4269-9bcc-a680bdb98df2
+		summarizeBy: none
+		sourceColumn: Manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys ID'
+		dataType: string
+		lineageTag: 5d9f74d5-e87f-40fb-ab36-de8afc348ced
+		summarizeBy: none
+		sourceColumn: Sys ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.current'
+		dataType: string
+		lineageTag: d857eb20-93ed-4ab3-87af-b284fbea1e22
+		summarizeBy: none
+		sourceColumn: result.current
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sound_power'
+		dataType: string
+		lineageTag: cd2206bd-1604-41e3-adee-2ee92ad51101
+		summarizeBy: none
+		sourceColumn: result.sound_power
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.volume_unit'
+		dataType: string
+		lineageTag: 59c6ddcc-e79c-4a4b-a162-2d22d44543b4
+		summarizeBy: none
+		sourceColumn: result.volume_unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.life_cycle_stage_status'
+		dataType: string
+		lineageTag: e616927c-1048-44ee-afc8-98af713fcf64
+		summarizeBy: none
+		sourceColumn: result.life_cycle_stage_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Certified
+		dataType: string
+		lineageTag: 9168108a-aaf1-4977-bb73-bb49132ad95f
+		summarizeBy: none
+		sourceColumn: Certified
+
+		annotation SummarizationSetBy = Automatic
+
+	column Company
+		dataType: string
+		lineageTag: a99e3180-6b4d-4630-8d16-fc2fb5eb23a3
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Model Number'
+		dataType: string
+		lineageTag: 55f9ceab-1277-4dd0-a7f5-049b78e776bf
+		summarizeBy: none
+		sourceColumn: Model Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bundle
+		dataType: string
+		lineageTag: caefef40-4ca4-4b90-9408-d532f4c11466
+		summarizeBy: none
+		sourceColumn: Bundle
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.expenditure_type'
+		dataType: string
+		lineageTag: 1c76b302-3861-430c-b877-ecc73172cd12
+		summarizeBy: none
+		sourceColumn: result.expenditure_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.depreciation'
+		dataType: string
+		lineageTag: b61f4669-68ad-4cdd-81d1-2d4d8728ebeb
+		summarizeBy: none
+		sourceColumn: result.depreciation
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.owner'
+		dataType: string
+		lineageTag: 51e96ad5-7d0c-46b4-8a02-d11ada27598a
+		summarizeBy: none
+		sourceColumn: result.owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comments
+		dataType: string
+		lineageTag: 3829b2f3-0b34-4a95-a5b5-d0fb12cc8bfa
+		summarizeBy: none
+		sourceColumn: Comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: string
+		lineageTag: 7bcf60dc-325e-48db-a45b-412ab1e36738
+		summarizeBy: none
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.rated_power'
+		dataType: string
+		lineageTag: 1c0d3f14-4795-4f79-8de2-963e1657d361
+		summarizeBy: none
+		sourceColumn: result.rated_power
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Aquisition method'
+		dataType: string
+		lineageTag: ae53c3bc-ec6e-483a-9767-525c70ad0ee5
+		summarizeBy: none
+		sourceColumn: Aquisition method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.length'
+		dataType: string
+		lineageTag: 03dca7a4-ecdd-4136-a995-4fefb67c3021
+		summarizeBy: none
+		sourceColumn: result.length
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_mod_count'
+		dataType: string
+		lineageTag: 91d15c04-d917-4c44-85b2-1e10df3bd496
+		summarizeBy: none
+		sourceColumn: result.sys_mod_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Model Category'
+		dataType: string
+		lineageTag: ee9ec2d3-8382-40fa-8f0f-1749385ae6cb
+		summarizeBy: none
+		sourceColumn: Model Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_tags'
+		dataType: string
+		lineageTag: 80c34de8-1418-436d-b382-4176b07126df
+		summarizeBy: none
+		sourceColumn: result.sys_tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Asset tracking'
+		dataType: string
+		lineageTag: 18efc2bb-c9f3-44fd-833a-a167ee8ce1d0
+		summarizeBy: none
+		sourceColumn: Asset tracking
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.picture'
+		dataType: string
+		lineageTag: 7be7866f-42df-4231-aacf-48ee66a5f94b
+		summarizeBy: none
+		sourceColumn: result.picture
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.voltage'
+		dataType: string
+		lineageTag: aa6c16ef-c040-448c-bc10-0f727875658e
+		summarizeBy: none
+		sourceColumn: result.voltage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.main_component'
+		dataType: string
+		lineageTag: f07309b6-8528-4552-a952-0473a68abdcb
+		summarizeBy: none
+		sourceColumn: result.main_component
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.depth'
+		dataType: string
+		lineageTag: 51838767-b4f6-4df3-9652-268f69afef77
+		summarizeBy: none
+		sourceColumn: result.depth
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.width'
+		dataType: string
+		lineageTag: f8fb6316-6a22-4125-b4ac-96ef8f9e097e
+		summarizeBy: none
+		sourceColumn: result.width
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.customer_visible'
+		dataType: string
+		lineageTag: d18aa566-c332-4760-8474-4728295ad8b3
+		summarizeBy: none
+		sourceColumn: result.customer_visible
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.salvage_value'
+		dataType: string
+		lineageTag: 42c365fd-be53-4c5d-8cfd-3a8385137dc9
+		summarizeBy: none
+		sourceColumn: result.salvage_value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Product Model' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "cmdb_model?sysparm_display_value=false&sysparm_exclude_reference_link=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"current_unit", "energy_use", "u_product_tax_code_category_description", "u_product_tax_code_category", "weight_decimal", "sys_updated_on", "type", "voltage_unit", "sys_updated_by", "max_weight_capacity", "dimensions_unit", "sys_created_on", "sys_domain", "barcode", "expected_lifetime_co2e", "sys_created_by", "height", "classification_code", "power_consumption", "sla", "weight", "display_name", "sys_domain_path", "max_weight_capacity_unit", "asset_tracking_unit", "volume", "energy_star", "full_name", "weight_unit", "rack_units", "power_unit", "product_catalog_item", "name", "life_cycle_stage", "cmdb_ci_class", "status", "short_description", "flow_rate", "unit_of_measure_system", "description", "sys_class_name", "manufacturer", "sys_id", "current", "sound_power", "volume_unit", "life_cycle_stage_status", "certified", "company", "model_number", "bundle", "expenditure_type", "depreciation", "owner", "comments", "cost", "rated_power", "acquisition_method", "length", "sys_mod_count", "cmdb_model_category", "sys_tags", "asset_tracking_strategy", "picture", "voltage", "main_component", "depth", "width", "customer_visible", "salvage_value"}, {"result.current_unit", "result.energy_use", "result.u_product_tax_code_category_description", "result.u_product_tax_code_category", "result.weight_decimal", "result.sys_updated_on", "result.type", "result.voltage_unit", "result.sys_updated_by", "result.max_weight_capacity", "result.dimensions_unit", "result.sys_created_on", "result.sys_domain", "result.barcode", "result.expected_lifetime_co2e", "result.sys_created_by", "result.height", "result.classification_code", "result.power_consumption", "result.sla", "result.weight", "result.display_name", "result.sys_domain_path", "result.max_weight_capacity_unit", "result.asset_tracking_unit", "result.volume", "result.energy_star", "result.full_name", "result.weight_unit", "result.rack_units", "result.power_unit", "result.product_catalog_item", "result.name", "result.life_cycle_stage", "result.cmdb_ci_class", "result.status", "result.short_description", "result.flow_rate", "result.unit_of_measure_system", "result.description", "result.sys_class_name", "result.manufacturer", "result.sys_id", "result.current", "result.sound_power", "result.volume_unit", "result.life_cycle_stage_status", "result.certified", "result.company", "result.model_number", "result.bundle", "result.expenditure_type", "result.depreciation", "result.owner", "result.comments", "result.cost", "result.rated_power", "result.acquisition_method", "result.length", "result.sys_mod_count", "result.cmdb_model_category", "result.sys_tags", "result.asset_tracking_strategy", "result.picture", "result.voltage", "result.main_component", "result.depth", "result.width", "result.customer_visible", "result.salvage_value"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Expanded result1", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Blank Rows",{{"result.name", "Name"}, {"result.cmdb_ci_class", "Class"}, {"result.short_description", "Description"}, {"result.model_number", "Model Number"}, {"result.cost", "Cost"}, {"result.cmdb_model_category", "Model Category"}, {"result.type", "Type"}, {"result.sys_domain", "Domain"}, {"result.barcode", "Barcode"}, {"result.classification_code", "Classification Code"}, {"result.display_name", "Display Name"}, {"result.full_name", "Full Name"}, {"result.volume", "Volume"}, {"result.sys_class_name", "Class Name"}, {"result.manufacturer", "Manufacturer"}, {"result.acquisition_method", "Aquisition method"}, {"result.asset_tracking_strategy", "Asset tracking"}, {"result.asset_tracking_unit", "Asset tracking unit"}, {"result.bundle", "Bundle"}, {"result.certified", "Certified"}, {"result.comments", "Comments"}, {"result.company", "Company"}, {"result.sys_id", "Sys ID"}, {"result.u_product_tax_code_category_description", "Asset Type"}, {"result.u_product_tax_code_category", "Tax Code Category"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"result.sys_domain_path"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,31 @@
+table AvailableInventory
+	lineageTag: 832edfc6-65a9-4195-b629-23a338c4c2cc
+
+	column 'On Hand'
+		formatString: 0
+		lineageTag: e0426ae8-6aa3-469c-81de-358e946f8779
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: OnHandInventory[On Hand]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductWarehouse
+		lineageTag: ae2c9277-9fb6-4ff3-9f5d-e446c69e64a1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: OnHandInventory[ProductWarehouse]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Certified
+		lineageTag: db2bb0d7-cb82-4fb2-8c62-87e85931e749
+		isNameInferred
+		sourceColumn: OnHandInventory[Certified]
+
+	partition AvailableInventory = calculated
+		mode: import
+		source = OnHandInventory
+
+	annotation PBI_Id = 1351a985cb9d49b08f007f3f97d6daa2
+

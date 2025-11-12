@@ -1,0 +1,155 @@
+table 'Return Waybills'
+	lineageTag: fe9a15e7-de18-4792-887c-42ac153d5d4c
+
+	column 'Packing Slip'
+		lineageTag: 35e35db2-d6f7-4d65-aa9f-936ae975ee75
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Packing Slip]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Batch
+		lineageTag: cb183d87-a59d-4fa9-b6a6-cec35137052f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Batch]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ship Date'
+		formatString: General Date
+		lineageTag: e693324b-1d5f-455e-a559-384e0d1f4907
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ship Date]
+
+		variation Variation
+			isDefault
+			relationship: 39e1fc5e-3753-4669-909f-aac8662966c5
+			defaultHierarchy: LocalDateTable_888a6b0e-fc6d-4c23-8b97-0d5acecc197e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client transaction'
+		lineageTag: e8620744-7713-4cb4-adff-55e2a72b84b1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Client transaction]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Courier
+		lineageTag: 42fd8cae-fd0c-4c65-9d3a-09641f623d13
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Courier]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Freight Charge'
+		lineageTag: 43bb2cea-46a8-4d12-b322-38506effd40c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Freight Charge]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order type'
+		lineageTag: 4f61050d-d5ea-4638-9555-39522cb15858
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order type]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RFS number'
+		lineageTag: 913898a9-0ec3-4512-965e-9b5d1b8dd986
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [RFS number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SN task number'
+		lineageTag: 73020393-dcf1-4a7e-8952-21753d569ac3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SN task number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tags
+		lineageTag: 9e1ccf27-ff27-4db5-8321-8b819a75e022
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tags]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Detail'
+		lineageTag: 69cfd4dd-9309-443e-bcf1-ca11703e7383
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Transaction Detail]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transit number'
+		lineageTag: 30d3f70b-7125-4dd9-9e4f-c5b87adb794f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Transit number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Way bill number'
+		lineageTag: 53f4e56b-393f-4d4c-aa74-e1a40933e362
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Way bill number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Number of cartons'
+		formatString: 0
+		lineageTag: 484e560f-e77f-4dbd-a667-9dfc843c0cb0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Number of cartons]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Weight'
+		formatString: 0
+		lineageTag: 08987634-7b50-4a52-8ebe-14ebe92f76ba
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Total Weight]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Return Waybills' = calculated
+		mode: import
+		source =
+				SUMMARIZECOLUMNS(
+				    FILTER('Packing Slip Detail', 'Packing Slip Detail'[Order type] = "return"),
+				    "Packing Slip", LEFT(MIN('Packing Slip Detail'[Packing slip number]), 10),
+				    "Batch", MID(MIN('Packing Slip Detail'[Packing slip number]), 12, 15),
+				    "Ship Date", DATE(YEAR(MIN('Packing Slip Detail'[Created on])),MONTH(MIN('Packing Slip Detail'[Created on])), DAY(MIN('Packing Slip Detail'[Created on]))),
+				    "Client transaction", CONCATENATEX(VALUES('Packing Slip Detail'[Client transaction]),'Packing Slip Detail'[Client transaction],","),
+				    "Courier", CONCATENATEX(VALUES('Packing Slip Detail'[Courier]),'Packing Slip Detail'[Courier],","),
+				    "Freight Charge", CONCATENATEX(VALUES('Packing Slip Detail'[Freight charge]),'Packing Slip Detail'[Freight charge],","),
+				    "Order type", CONCATENATEX(VALUES('Packing Slip Detail'[Order type]),'Packing Slip Detail'[Order type],","),
+				    "RFS number", CONCATENATEX(VALUES('Packing Slip Detail'[RFS number]),'Packing Slip Detail'[RFS number],","),
+				    "SN task number", CONCATENATEX(VALUES('Packing Slip Detail'[SN task number]),'Packing Slip Detail'[SN task number],","),
+				    "Tags", CONCATENATEX(VALUES('Packing Slip Detail'[Tags]),'Packing Slip Detail'[Tags],","),
+				    "Transaction Detail", CONCATENATEX(VALUES('Packing Slip Detail'[Transaction Detail]),'Packing Slip Detail'[Transaction detail],","),
+				    "Transit number", CONCATENATEX(VALUES('Packing Slip Detail'[Transit number]),'Packing Slip Detail'[Transit number],","),
+				    "Way bill number", CONCATENATEX(VALUES('Packing Slip Detail'[Way bill number]),'Packing Slip Detail'[Way bill number],","),
+				    "Number of cartons",MIN('Packing Slip Detail'[Number of cartons]),
+				    "Total Weight",SUM('Packing Slip Detail'[Weight])
+				       )
+
+	annotation PBI_Id = 627968c642c04ceabff5f5acab3c7e1a
+

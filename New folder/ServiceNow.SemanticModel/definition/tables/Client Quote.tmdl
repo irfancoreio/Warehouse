@@ -1,0 +1,197 @@
+table 'Client Quote'
+	lineageTag: a7913786-5216-4a08-ab09-c5352d6aff29
+
+	column 'Date Created'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4baae29f-daa3-4132-8014-9b3b3c697248
+		summarizeBy: none
+		sourceColumn: Date Created
+
+		variation Variation
+			isDefault
+			relationship: 2d5388e9-ebe0-406a-81e7-401e29036787
+			defaultHierarchy: LocalDateTable_6f4fc8d5-c8f7-46cc-afe4-bdcf9a85a8ed.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quote Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f288608-e97f-4be8-9737-ae27739f8913
+		summarizeBy: count
+		sourceColumn: Quote Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_mod_count'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d63ab41-b08b-4a46-981f-5847829815bc
+		summarizeBy: sum
+		sourceColumn: result.sys_mod_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_updated_on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 43c7dd3e-49b1-40d4-8fa5-588f6cae8ed4
+		summarizeBy: none
+		sourceColumn: result.sys_updated_on
+
+		variation Variation
+			isDefault
+			relationship: bc8207bc-569e-4c8e-9fcb-43aca057a4e5
+			defaultHierarchy: LocalDateTable_d53f0be6-5efc-4420-9fdb-ea5ca2a5e2aa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_domain_path'
+		dataType: string
+		lineageTag: 7aa027c6-3956-4d57-93f3-03848f485bc6
+		summarizeBy: none
+		sourceColumn: result.sys_domain_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_tags'
+		dataType: string
+		lineageTag: e54dd22e-aec1-42de-beb6-d32996214a17
+		summarizeBy: none
+		sourceColumn: result.sys_tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: 6d70daaf-8330-466a-900b-e98fc3d809fb
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number
+		dataType: string
+		lineageTag: b2a8bb04-edcb-4e06-a338-c06bad1f8b4a
+		summarizeBy: none
+		sourceColumn: Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_id'
+		dataType: string
+		lineageTag: 70621bb8-3d8f-4f03-b10a-8bac3ef15238
+		summarizeBy: none
+		sourceColumn: result.sys_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_updated_by'
+		dataType: string
+		lineageTag: 1f41fb6c-edec-4a74-b065-0659792ed68b
+		summarizeBy: none
+		sourceColumn: result.sys_updated_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Public URL Key'
+		dataType: string
+		lineageTag: d3be8a9a-709c-4c23-a233-6f94d9ac1824
+		summarizeBy: none
+		sourceColumn: Public URL Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_created_on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 33543e9c-a62f-42f5-b054-ac8872d230ad
+		summarizeBy: none
+		sourceColumn: result.sys_created_on
+
+		variation Variation
+			isDefault
+			relationship: b1698a96-a0dc-49d4-b307-de59847f2cdc
+			defaultHierarchy: LocalDateTable_620c5153-ec85-4dc6-b207-e74c15f16820.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domain
+		dataType: string
+		lineageTag: d69ab3c8-cf8f-4f73-95c0-0427ef294450
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Expires'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a6ccfd68-fcb2-4ec4-aca9-b423f3efbfd2
+		summarizeBy: none
+		sourceColumn: Date Expires
+
+		variation Variation
+			isDefault
+			relationship: d8087f1b-113f-4c01-8d14-3d7c6a75f1f8
+			defaultHierarchy: LocalDateTable_ff7d4f54-0ca1-443a-91d1-ca332769c220.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Last Modified'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a7d69831-739f-43e3-acac-85b2e7315165
+		summarizeBy: none
+		sourceColumn: Date Last Modified
+
+		variation Variation
+			isDefault
+			relationship: 6d524ace-a523-4b3a-8d28-e067b48bcd2f
+			defaultHierarchy: LocalDateTable_3a10864a-630f-4cd3-8b99-9c61ca316164.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HubSpot Reference'
+		dataType: string
+		lineageTag: e09ff360-6791-49c4-a65a-f8893f4b03f4
+		summarizeBy: none
+		sourceColumn: HubSpot Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_created_by'
+		dataType: string
+		lineageTag: 21eab59a-d796-4d9d-97b2-b064ddb7f2e0
+		summarizeBy: none
+		sourceColumn: result.sys_created_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 7e5265a7-edb5-4bbc-a0fb-281cce688be2
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Client Quote' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "x_mia_warehouse_co_quote?sysparm_exclude_reference_link=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"date_created", "quote_id", "sys_mod_count", "sys_updated_on", "sys_domain_path", "sys_tags", "title", "number", "sys_id", "sys_updated_by", "public_url_key", "sys_created_on", "sys_domain", "date_expires", "date_last_modified", "hubspot_reference_no", "sys_created_by", "status"}, {"result.date_created", "result.quote_id", "result.sys_mod_count", "result.sys_updated_on", "result.sys_domain_path", "result.sys_tags", "result.title", "result.number", "result.sys_id", "result.sys_updated_by", "result.public_url_key", "result.sys_created_on", "result.sys_domain", "result.date_expires", "result.date_last_modified", "result.hubspot_reference_no", "result.sys_created_by", "result.status"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Expanded result1", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Blank Rows",{{"result.date_created", type datetime}, {"result.quote_id", Int64.Type}, {"result.sys_mod_count", Int64.Type}, {"result.sys_updated_on", type datetime}, {"result.sys_domain_path", type text}, {"result.sys_tags", type any}, {"result.title", type text}, {"result.number", type text}, {"result.sys_id", type text}, {"result.sys_updated_by", type text}, {"result.public_url_key", type text}, {"result.sys_created_on", type datetime}, {"result.sys_domain", type text}, {"result.date_expires", type datetime}, {"result.date_last_modified", type datetime}, {"result.hubspot_reference_no", type text}, {"result.sys_created_by", type text}, {"result.status", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.date_created", "Date Created"}, {"result.quote_id", "Quote Id"}, {"result.title", "Title"}, {"result.number", "Number"}, {"result.public_url_key", "Public URL Key"}, {"result.sys_domain", "Domain"}, {"result.date_expires", "Date Expires"}, {"result.date_last_modified", "Date Last Modified"}, {"result.hubspot_reference_no", "HubSpot Reference"}, {"result.status", "Status"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

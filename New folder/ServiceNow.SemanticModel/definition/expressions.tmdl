@@ -1,0 +1,8 @@
+/// Root REST endpoint
+expression Webroot = "https://coreio.service-now.com/api/now/table/" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 4997ccf0-eff0-4ef0-bccd-817df1a75c46
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,26 @@
+table OnHandCAL
+	lineageTag: 9693a709-6168-4797-ba75-9380d00ccb8f
+
+	column ProductWarehouse
+		lineageTag: 4fa981be-3bb7-451b-80af-4b5464be249e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Warehouse Inventory[ProductWarehouse]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'On Hand'
+		formatString: 0
+		lineageTag: d93f9ef4-32aa-406d-b20b-08389658d997
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [On Hand]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition OnHandCAL = calculated
+		mode: import
+		source = SUMMARIZE(FILTER('Warehouse Inventory', 'Warehouse Inventory'[State] = "In Stock"),'Warehouse Inventory'[ProductWarehouse], "On Hand", SUM('Warehouse Inventory'[Quantity]))
+
+	annotation PBI_Id = 0174d66343804121a1d28f41f5e69e60
+

@@ -1,0 +1,82 @@
+table 'Asset Types'
+	lineageTag: 394e39d3-6937-4a4d-843f-7ce8a2ae12f6
+
+	column 'Dependent Value'
+		lineageTag: e6b58f87-40b7-4dc9-b6e1-ff4e420e9dce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Dependent Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Synonyms
+		lineageTag: 4e22005b-a9ad-4064-90ce-efc92c5d1801
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Synonyms]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Language
+		lineageTag: 0b469768-9ea3-4e55-a31f-cdf898575851
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Language]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Label
+		lineageTag: 22be71a8-179f-403f-941f-07df478a5ff7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Label]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys Id'
+		lineageTag: 6b5bea84-3579-4598-8222-4bdfb502cc55
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Sys Id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inactive
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8f409511-8de0-4d6d-a085-da1631198958
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Inactive]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hint
+		lineageTag: 089b5f47-fb5f-4c5b-8089-4b9a47290688
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Hint]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		lineageTag: 9cfdf6ab-1573-4be1-94a6-9c9a5eeaf988
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Element
+		lineageTag: cccf480a-390d-433a-bb5d-1a82120c7a61
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Choices[Element]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Asset Types' = calculated
+		mode: import
+		source = calculatetable(Choices, 'Choices'[Element] = "u_product_tax_code_category_description")
+
+	annotation PBI_Id = 683b90b8330b496b8def1e9d5573937d
+

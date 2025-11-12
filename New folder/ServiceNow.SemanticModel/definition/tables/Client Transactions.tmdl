@@ -1,0 +1,323 @@
+table 'Client Transactions'
+	lineageTag: 125b8e2b-7ea2-455d-99fc-4ac5a870a9df
+
+	column City
+		dataType: string
+		lineageTag: a77bdaa9-e0ce-4970-89de-9cf2240ceabe
+		summarizeBy: none
+		sourceColumn: City
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Parent
+		dataType: string
+		lineageTag: 76ee9da5-973b-4b8f-b5cf-fa603882c0e7
+		summarizeBy: none
+		sourceColumn: Parent
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Request
+		dataType: string
+		lineageTag: c4ea7b25-2670-4b27-aeb5-0a32da0b1eb7
+		summarizeBy: none
+		sourceColumn: Request
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: 9826d376-32b0-4b3f-b9f2-27502eeeafed
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: ba416346-a707-4e55-bac8-b0bebfb55b0a
+		summarizeBy: none
+		sourceColumn: Email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Address 2'
+		dataType: string
+		lineageTag: 451bba10-991d-4075-82b4-d17d3d95f86b
+		summarizeBy: none
+		sourceColumn: Address 2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ca045ca5-9026-4bc8-b6f8-0f1e4648d3b0
+		summarizeBy: none
+		sourceColumn: Updated on
+
+		variation Variation
+			isDefault
+			relationship: f799506c-95e0-4308-8414-dfc06f4aacef
+			defaultHierarchy: LocalDateTable_8c6475cb-895d-4e44-b983-b9d942c93f1c.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number
+		dataType: string
+		lineageTag: 3722d132-47eb-470e-a64d-fe4eb8294d7b
+		summarizeBy: none
+		sourceColumn: Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys ID'
+		dataType: string
+		lineageTag: 45a02034-2be6-4858-9571-f5e841050ecd
+		summarizeBy: none
+		sourceColumn: Sys ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quote
+		dataType: string
+		lineageTag: 9febe65e-000d-4805-a5b1-db2c3aa45d4d
+		summarizeBy: none
+		sourceColumn: Quote
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated by'
+		dataType: string
+		lineageTag: 355b00c2-1dfc-466d-b73d-fef9c6e12549
+		summarizeBy: none
+		sourceColumn: Updated by
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created on'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce7c508f-ecec-4d0d-a8ae-2c9e58d44639
+		summarizeBy: none
+		sourceColumn: Created on
+
+		variation Variation
+			isDefault
+			relationship: b6c78a2c-2e29-4879-8b7a-351e63905316
+			defaultHierarchy: LocalDateTable_6980c6c6-4d4a-4a7f-9331-df840cac95b3.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Domain
+		dataType: string
+		lineageTag: 04d7cb6e-a911-47e8-92da-76de95e5e07f
+		summarizeBy: none
+		sourceColumn: Domain
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 647b91a6-9f4b-4a8f-937f-f0860e674a87
+		summarizeBy: none
+		sourceColumn: Address
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shipping Address'
+		dataType: string
+		lineageTag: b3fc7010-2992-4024-b09a-5b76ef814a01
+		summarizeBy: none
+		sourceColumn: Shipping Address
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client Name'
+		dataType: string
+		lineageTag: 2783fc83-950f-4940-b012-56aadf9bbf9f
+		summarizeBy: none
+		sourceColumn: Client Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created by'
+		dataType: string
+		lineageTag: fc64ec90-ea01-42b1-a8cc-913fe605bca0
+		summarizeBy: none
+		sourceColumn: Created by
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phone Number'
+		dataType: string
+		lineageTag: fbcdac60-99d0-4b89-bc5c-d5dceedfa0c4
+		summarizeBy: none
+		sourceColumn: Phone Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mod count'
+		dataType: int64
+		formatString: 0
+		lineageTag: ed323750-4e13-4b32-9022-a1404458711d
+		summarizeBy: none
+		sourceColumn: Mod count
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 24a0b4fa-99d5-46b4-80c4-f97fcae87ef2
+		summarizeBy: none
+		sourceColumn: Active
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Courier Service Level'
+		dataType: string
+		lineageTag: 9e1e05f9-9c7c-472d-af3d-51cf8fe80cf0
+		summarizeBy: none
+		sourceColumn: Courier Service Level
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tags
+		dataType: string
+		lineageTag: 117b29d7-ac4c-425e-a848-a95022e45b28
+		summarizeBy: none
+		sourceColumn: Tags
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type'
+		dataType: string
+		lineageTag: f82fd412-e900-4111-90b7-36adc0ca51d5
+		summarizeBy: none
+		sourceColumn: Transaction Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		lineageTag: a061c381-fa3b-4144-b1a6-1b25e3e8b50b
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Province
+		dataType: string
+		lineageTag: b15c9c95-2703-43ca-9531-7171f35d6db4
+		summarizeBy: none
+		sourceColumn: Province
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Order Number'
+		dataType: string
+		lineageTag: 63f61fed-6dc7-4934-b928-e908cfcb630d
+		summarizeBy: none
+		sourceColumn: Sales Order Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 992f7c09-64d1-458c-bff2-99ac9babcc80
+		summarizeBy: none
+		sourceColumn: Country
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: string
+		lineageTag: d2ae6b64-cf4d-49c7-8421-e6eec205474b
+		summarizeBy: none
+		sourceColumn: Account
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Client Transactions' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "x_mia_warehouse_co_client_transaction?sysparm_query=request!=NULL&sysparm_display_value=true&sysparm_exclude_reference_link=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"client_city", "parent", "request", "client_postal_code", "client_email_address", "client_address_2", "sys_updated_on", "number", "sys_id", "quote", "sys_updated_by", "sys_created_on", "sys_domain", "client_address", "shipping_address", "client_name", "sys_created_by", "client_phone_number", "sys_mod_count", "active", "courier_service_level", "sys_domain_path", "sys_tags", "transaction_type", "warehouse", "client_province", "sales_order_number", "client_country", "account"}, {"result.client_city", "result.parent", "result.request", "result.client_postal_code", "result.client_email_address", "result.client_address_2", "result.sys_updated_on", "result.number", "result.sys_id", "result.quote", "result.sys_updated_by", "result.sys_created_on", "result.sys_domain", "result.client_address", "result.shipping_address", "result.client_name", "result.sys_created_by", "result.client_phone_number", "result.sys_mod_count", "result.active", "result.courier_service_level", "result.sys_domain_path", "result.sys_tags", "result.transaction_type", "result.warehouse", "result.client_province", "result.sales_order_number", "result.client_country", "result.account"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Expanded result1", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Blank Rows", each [result.request] <> null and [result.request] <> ""),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Filtered Rows",{{"result.client_city", type text}, {"result.parent", type text}, {"result.request", type text}, {"result.client_postal_code", type text}, {"result.client_email_address", type text}, {"result.client_address_2", type text}, {"result.sys_updated_on", type datetime}, {"result.number", type text}, {"result.sys_id", type text}, {"result.quote", type text}, {"result.sys_updated_by", type text}, {"result.sys_created_on", type datetime}, {"result.sys_domain", type text}, {"result.client_address", type text}, {"result.shipping_address", type text}, {"result.client_name", type text}, {"result.sys_created_by", type text}, {"result.client_phone_number", type text}, {"result.sys_mod_count", Int64.Type}, {"result.active", type logical}, {"result.courier_service_level", type text}, {"result.sys_domain_path", type text}, {"result.sys_tags", type any}, {"result.transaction_type", type text}, {"result.warehouse", type text}, {"result.client_province", type text}, {"result.sales_order_number", type any}, {"result.client_country", type text}, {"result.account", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.client_city", "City"}, {"result.parent", "Parent"}, {"result.request", "Request"}, {"result.client_postal_code", "Postal Code"}, {"result.client_email_address", "Email"}, {"result.client_address_2", "Address 2"}, {"result.number", "Number"}, {"result.quote", "Quote"}, {"result.sys_domain", "Domain"}, {"result.client_address", "Address"}, {"result.shipping_address", "Shipping Address"}, {"result.client_name", "Client Name"}, {"result.client_phone_number", "Phone Number"}, {"result.active", "Active"}, {"result.courier_service_level", "Courier Service Level"}, {"result.transaction_type", "Transaction Type"}, {"result.warehouse", "Warehouse"}, {"result.client_province", "Province"}, {"result.sales_order_number", "Sales Order Number"}, {"result.client_country", "Country"}, {"result.account", "Account"}, {"result.sys_created_by", "Created by"}, {"result.sys_created_on", "Created on"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"result.sys_domain_path"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"result.sys_id", "Sys ID"}, {"result.sys_mod_count", "Mod count"}, {"result.sys_tags", "Tags"}, {"result.sys_updated_by", "Updated by"}, {"result.sys_updated_on", "Updated on"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns1",{{"Created on", type date}})
+				in
+				    #"Changed Type1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

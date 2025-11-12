@@ -1,0 +1,48 @@
+table OnHandInventory
+	lineageTag: 9adba4a7-4e77-4c96-8a3d-6aecaa075d86
+
+	column 'On Hand'
+		formatString: 0
+		lineageTag: 3f91289d-1280-4e9d-9b81-864ef786b954
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [On Hand]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductWarehouse
+		lineageTag: 9d72d070-f672-44d8-bfe5-780499cfe319
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Warehouse Inventory[ProductWarehouse]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Certified
+		lineageTag: 2fbae6d8-5748-4133-9d98-170836df5299
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Product Model[Certified]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition OnHandInventory = calculated
+		mode: import
+		source = ```
+				
+				    ADDCOLUMNS(
+				        SUMMARIZE('Warehouse Inventory', 'Warehouse Inventory'[ProductWarehouse], 'Product Model'[Certified]),
+				        "On Hand",
+				        SWITCH(
+				            'Product Model'[Certified],
+				            "false",
+				            CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "In Stock") - CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "Shipped"),
+				            CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "In Stock") + CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "Courier")
+				                + CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "QCC")
+				                + CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "Ready to ship")
+				        )
+				    )
+				```
+
+	annotation PBI_Id = 890eec72301b4cb4b35ff6bd56a4cfc8
+

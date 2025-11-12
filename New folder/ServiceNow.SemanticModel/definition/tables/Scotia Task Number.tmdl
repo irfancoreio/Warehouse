@@ -1,0 +1,69 @@
+table 'Scotia Task Number'
+	lineageTag: ddab72f7-9d92-4c3f-a5cd-431955598ba6
+
+	column Question
+		dataType: string
+		lineageTag: f1c40689-37e6-452e-a80e-c6d30b9c03f5
+		summarizeBy: none
+		sourceColumn: Question
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scotia Task Number'
+		dataType: string
+		lineageTag: 897c7168-3428-45e8-8d7f-eca97c6f06e9
+		summarizeBy: none
+		sourceColumn: Scotia Task Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9c87a35c-e10d-4313-a3e6-1941ab011a6d
+		summarizeBy: none
+		sourceColumn: Created On
+
+		variation Variation
+			isDefault
+			relationship: 165da3f5-46e0-4234-8fa1-d81b26b755a4
+			defaultHierarchy: LocalDateTable_d1cead42-d397-4620-b294-627e06ded606.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Request
+		dataType: string
+		lineageTag: 2dc1aad4-b8f8-4c4a-a449-2435cd5b51b9
+		summarizeBy: none
+		sourceColumn: Request
+
+		annotation SummarizationSetBy = Automatic
+
+	column RITM
+		dataType: string
+		lineageTag: db4f57aa-97dc-4519-a136-b1d332cc1c4c
+		summarizeBy: none
+		sourceColumn: RITM
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Scotia Task Number' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "sc_item_option_mtom?sysparm_query=request_item.cat_item=D4675e7c13b83aa903631223eb3e45a2e^ORrequest_item.cat_item=af2132393b1eae503631223eb3e45a85^ORrequest_item.cat_item=a946d270db19b78083a85878dc9619cd^ORrequest_item.cat_item=23c3dabcdbd5b78083a85878dc96199b^ORrequest_item.cat_item=be51b884473316509b047fdc416d43d4^ORrequest_item.cat_item=38e96cb347a392509b047fdc416d4387^ORrequest_item.cat_item=23c3dabcdbd5b78083a85878dc96199b^sc_item_option.value!=NULL^ORDERBYDESCsys_created_on^sc_item_option.item_option_new.question_text=Scotia%20Task%20Number&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_fields=request_item,request_item.request,sc_item_option.item_option_new.question_text,sc_item_option.value,sys_created_on")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"sc_item_option.item_option_new.question_text", "sc_item_option.value", "sys_created_on", "request_item.request", "request_item"}, {"result.sc_item_option.item_option_new.question_text", "result.sc_item_option.value", "result.sys_created_on", "result.request_item.request", "result.request_item"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded result1",{{"result.sc_item_option.item_option_new.question_text", type text}, {"result.sc_item_option.value", type text}, {"result.sys_created_on", type datetime}, {"result.request_item.request", type text}, {"result.request_item", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.sc_item_option.item_option_new.question_text", "Question"}, {"result.sc_item_option.value", "Scotia Task Number"}, {"result.sys_created_on", "Created On"}, {"result.request_item.request", "Request"}, {"result.request_item", "RITM"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Created On", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

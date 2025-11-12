@@ -1,0 +1,143 @@
+table 'Warehouse Details'
+	lineageTag: 406ba084-691e-42c3-a3e9-5c4a66db343b
+
+	column 'Mod count'
+		dataType: int64
+		formatString: 0
+		lineageTag: a8de6efc-1a41-42d8-b15e-5603f9f606cf
+		summarizeBy: none
+		sourceColumn: Mod count
+
+		annotation SummarizationSetBy = User
+
+	column 'Updated on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6d85ab32-97ca-4217-a279-5ae7504c754a
+		summarizeBy: none
+		sourceColumn: Updated on
+
+		variation Variation
+			isDefault
+			relationship: f3f5a625-0f29-4245-b09f-dc4d8522db3a
+			defaultHierarchy: LocalDateTable_1fe7e9f3-f17e-4521-8dce-ad09da6e7f2f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qty Received'
+		dataType: int64
+		formatString: 0
+		lineageTag: b7ebb90d-15d9-4feb-848f-4fd613b3dbfe
+		summarizeBy: none
+		sourceColumn: Qty Received
+
+		annotation SummarizationSetBy = User
+
+	column Tags
+		dataType: string
+		lineageTag: f9aefa0d-8df7-4489-8a5c-954d68466043
+		summarizeBy: none
+		sourceColumn: Tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PS Number'
+		dataType: string
+		lineageTag: 1d3cecf2-fc26-4005-8cb1-1fb098068bb4
+		summarizeBy: none
+		sourceColumn: PS Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number
+		dataType: string
+		lineageTag: a9591dfd-48b5-458b-aeba-16b5e9042da3
+		summarizeBy: none
+		sourceColumn: Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys Id'
+		dataType: string
+		lineageTag: 9c60ab0e-fca5-4800-bd12-d5e6568fddd6
+		summarizeBy: none
+		sourceColumn: Sys Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Updated by'
+		dataType: string
+		lineageTag: 54af974d-5eb5-4978-abbe-e2a075016f9c
+		summarizeBy: none
+		sourceColumn: Updated by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ed656df2-2565-4a4f-a4c9-dc08f5dbae0d
+		summarizeBy: none
+		sourceColumn: Created on
+
+		variation Variation
+			isDefault
+			relationship: 74f29891-dd81-4e9b-a92e-2dd7a4f3603d
+			defaultHierarchy: LocalDateTable_40593e67-71c6-4428-b92b-25f86242fee9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domain
+		dataType: string
+		lineageTag: 60bc2bb3-59a9-4b1a-ab54-65db3efd9a85
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Client Transaction'
+		dataType: string
+		lineageTag: 9261ca18-d894-4502-8a78-bdfd310c98d4
+		summarizeBy: none
+		sourceColumn: Client Transaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created by'
+		dataType: string
+		lineageTag: 254c7cda-7e51-4212-ac09-2247c5965176
+		summarizeBy: none
+		sourceColumn: Created by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Detail'
+		dataType: string
+		lineageTag: 583a3552-29e2-4b22-8e5a-6bc2edf06777
+		summarizeBy: none
+		sourceColumn: Transaction Detail
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Warehouse Details' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "x_mia_warehouse_co_warehouse_receiving_detail?sysparm_exclude_reference_link=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"sys_mod_count", "sys_updated_on", "quantity_received", "sys_domain_path", "sys_tags", "packing_slip_number", "number", "sys_id", "sys_updated_by", "sys_created_on", "sys_domain", "client_transaction", "sys_created_by", "transaction_detail"}, {"result.sys_mod_count", "result.sys_updated_on", "result.quantity_received", "result.sys_domain_path", "result.sys_tags", "result.packing_slip_number", "result.number", "result.sys_id", "result.sys_updated_by", "result.sys_created_on", "result.sys_domain", "result.client_transaction", "result.sys_created_by", "result.transaction_detail"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Expanded result1", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Blank Rows",{{"result.sys_mod_count", Int64.Type}, {"result.sys_updated_on", type datetime}, {"result.quantity_received", Int64.Type}, {"result.sys_domain_path", type text}, {"result.sys_tags", type any}, {"result.packing_slip_number", type text}, {"result.number", type text}, {"result.sys_id", type text}, {"result.sys_updated_by", type text}, {"result.sys_created_on", type datetime}, {"result.sys_domain", type text}, {"result.client_transaction", type text}, {"result.sys_created_by", type text}, {"result.transaction_detail", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.quantity_received", "Qty Received"}, {"result.packing_slip_number", "PS Number"}, {"result.number", "Number"}, {"result.sys_id", "Sys Id"}, {"result.sys_domain", "Domain"}, {"result.client_transaction", "Client Transaction"}, {"result.transaction_detail", "Transaction Detail"}, {"result.sys_created_by", "Created by"}, {"result.sys_created_on", "Created on"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"result.sys_domain_path"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"result.sys_mod_count", "Mod count"}, {"result.sys_tags", "Tags"}, {"result.sys_updated_by", "Updated by"}, {"result.sys_updated_on", "Updated on"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,19 @@
+// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
+// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
+
+// Select "Run" to try this sample DAX query.
+EVALUATE
+    ADDCOLUMNS(
+        SUMMARIZE('Warehouse Inventory', 'Warehouse Inventory'[ProductWarehouse], 'Product Model'[Certified]),
+        "On Hand",
+        SWITCH(
+            'Product Model'[Certified],
+            "false",
+            CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "In Stock") - CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "Shipped"),
+            CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "In Stock") + CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "Courier")
+                + CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "QCC")
+                + CALCULATE(SUM('Warehouse Inventory'[Quantity]), 'Warehouse Inventory'[State] = "Ready to ship")
+        )
+    )
+
+    

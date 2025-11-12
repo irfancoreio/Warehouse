@@ -1,0 +1,125 @@
+table 'Warehouse Place'
+	lineageTag: 739e04bb-30a4-45df-8248-d8dd12739d3f
+
+	column Parent
+		dataType: string
+		lineageTag: a1b1b24b-7ce0-42bb-ae45-33877270f23d
+		summarizeBy: none
+		sourceColumn: Parent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e1016929-04aa-469d-af4d-6c95320bf05e
+		summarizeBy: none
+		sourceColumn: Active
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: c4a76fd9-faec-47a0-a41d-d869d054b3c1
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 26e260d7-28a8-45d9-9e0f-7620b4a15497
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number
+		dataType: string
+		lineageTag: 4d314a15-ee23-42c1-9b45-40f0a5c3b725
+		summarizeBy: none
+		sourceColumn: Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sys_id
+		dataType: string
+		lineageTag: f1b5976b-0ed4-4592-be2a-1d6866920372
+		summarizeBy: none
+		sourceColumn: Sys_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ownership
+		dataType: string
+		lineageTag: 820088e9-9519-4000-82bf-7a38f019fd32
+		summarizeBy: none
+		sourceColumn: Ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 47101a28-5d73-4b6c-971b-fba3dd3040b8
+		summarizeBy: none
+		sourceColumn: Created on
+
+		variation Variation
+			isDefault
+			relationship: f2ac853a-24aa-4a7b-bbf1-14b449ae0ec6
+			defaultHierarchy: LocalDateTable_d3b01575-a827-414c-bc48-3dff5fc83cd5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domain
+		dataType: string
+		lineageTag: 26d26157-53cc-4203-a603-48b855e29eef
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: f7c33a4a-ac4d-4a5b-b8d7-444837a417b3
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Company
+		dataType: string
+		lineageTag: 8b135292-f697-4638-a59a-5deec31ce5c5
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created by'
+		dataType: string
+		lineageTag: d36acf3b-263a-4ade-a8d3-5c9112a701ee
+		summarizeBy: none
+		sourceColumn: Created by
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Warehouse Place' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "x_mia_warehouse_co_warehouse_place?sysparm_query=type%3Dwarehouse&sysparm_exclude_reference_link=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"parent", "active", "description", "type", "number", "sys_id", "ownership", "sys_created_on", "sys_domain", "name", "company", "sys_created_by"}, {"result.parent", "result.active", "result.description", "result.type", "result.number", "result.sys_id", "result.ownership", "result.sys_created_on", "result.sys_domain", "result.name", "result.company", "result.sys_created_by"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Expanded result1", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Blank Rows",{{"result.parent", type any}, {"result.active", type logical}, {"result.description", type text}, {"result.type", type text}, {"result.number", type text}, {"result.sys_id", type text}, {"result.ownership", type text}, {"result.sys_created_on", type datetime}, {"result.sys_domain", type text}, {"result.name", type text}, {"result.company", type any}, {"result.sys_created_by", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.active", "Active"}, {"result.description", "Description"}, {"result.type", "Type"}, {"result.number", "Number"}, {"result.sys_id", "Sys_id"}, {"result.ownership", "Ownership"}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Renamed Columns",{{"result.sys_domain", "Domain"}, {"result.name", "Name"}, {"result.company", "Company"}, {"result.parent", "Parent"}, {"result.sys_created_by", "Created by"}, {"result.sys_created_on", "Created on"}})
+				in
+				    #"Renamed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

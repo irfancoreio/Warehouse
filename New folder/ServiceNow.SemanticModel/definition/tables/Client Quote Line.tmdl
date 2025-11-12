@@ -1,0 +1,273 @@
+table 'Client Quote Line'
+	lineageTag: 19d73671-55ef-44bb-8be6-13c182798031
+
+	column 'Date Updated'
+		dataType: string
+		lineageTag: 3d5d30dc-6307-4807-b0b6-f476ee5931e8
+		summarizeBy: none
+		sourceColumn: Date Updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Line Item Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 86b463f8-0556-4f26-a188-1346b44b6b53
+		summarizeBy: count
+		sourceColumn: Line Item Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Line of Business'
+		dataType: string
+		lineageTag: 3ee5c3bb-e422-4f9c-ab02-394463cb867c
+		summarizeBy: none
+		sourceColumn: Product Line of Business
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Price'
+		dataType: double
+		lineageTag: f90b21f7-9dc3-4845-ad54-2b853a646276
+		summarizeBy: sum
+		sourceColumn: Product Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'result.sys_updated_on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 92cab6fa-1ae3-4464-8c62-5600dba3238b
+		summarizeBy: none
+		sourceColumn: result.sys_updated_on
+
+		variation Variation
+			isDefault
+			relationship: 99892c3d-f43f-4e29-90ce-64dd37f58043
+			defaultHierarchy: LocalDateTable_f3383c14-05b8-4b5d-8262-36db2a3f4625.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Archived
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5ef608f3-ad00-413b-bb54-d4a3fb216a3b
+		summarizeBy: none
+		sourceColumn: Archived
+
+		annotation SummarizationSetBy = Automatic
+
+	column Number
+		dataType: string
+		lineageTag: c18dae55-dd50-45aa-b901-790df9059553
+		summarizeBy: none
+		sourceColumn: Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys Id'
+		dataType: string
+		lineageTag: eb06f1c5-785b-41ef-a982-f68f26bdc47c
+		summarizeBy: none
+		sourceColumn: Sys Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Archived'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 827de015-f425-4607-8131-f50baacf6d33
+		summarizeBy: none
+		sourceColumn: Product Archived
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Subcategory'
+		dataType: string
+		lineageTag: 70f11080-dea5-4745-a93b-6f9ce92542a2
+		summarizeBy: none
+		sourceColumn: Product Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quote
+		dataType: string
+		lineageTag: ddde536f-57f1-4b2f-a39f-fd5964feba65
+		summarizeBy: none
+		sourceColumn: Quote
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_updated_by'
+		dataType: string
+		lineageTag: b55139a0-9125-4847-89b9-30e7493932a7
+		summarizeBy: none
+		sourceColumn: result.sys_updated_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_created_on'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cd7f0b36-0f8f-4750-82f1-ff4f8b5747dc
+		summarizeBy: none
+		sourceColumn: result.sys_created_on
+
+		variation Variation
+			isDefault
+			relationship: e3b667cc-afa3-4091-9892-07c3789673b1
+			defaultHierarchy: LocalDateTable_86a56fa1-6228-4811-9bc6-7c91a4e8731c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fa364fe-8e00-459a-a756-3cb9bd9e8667
+		summarizeBy: count
+		sourceColumn: Product Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Domain
+		dataType: string
+		lineageTag: 7ca7c789-af6c-4054-996d-277e1dc29c82
+		summarizeBy: none
+		sourceColumn: Domain
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Description'
+		dataType: string
+		lineageTag: 66e3f829-a506-4f50-aeb8-beb1fdf9b39b
+		summarizeBy: none
+		sourceColumn: Product Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_created_by'
+		dataType: string
+		lineageTag: 433133a0-4c6f-427d-a3c0-40d951cff533
+		summarizeBy: none
+		sourceColumn: result.sys_created_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: d0f0a5c4-62a9-4bc4-ab67-7c416d3f036e
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Product Part Number'
+		dataType: string
+		lineageTag: b5e80e1f-b942-417a-9b12-602dbfe284f4
+		summarizeBy: none
+		sourceColumn: Product Part Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 219c2007-6a95-495e-894a-502137fe4ad8
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Notes'
+		dataType: string
+		lineageTag: d87b737f-a3ea-45bc-a8ae-a3abfaa4182e
+		summarizeBy: none
+		sourceColumn: Product Notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Created'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0b611424-f887-4931-b7f9-b89505b0d08c
+		summarizeBy: none
+		sourceColumn: Date Created
+
+		variation Variation
+			isDefault
+			relationship: 8c115664-2865-457d-929b-4153f3f60f74
+			defaultHierarchy: LocalDateTable_1d513955-beea-4381-a7bb-c1c54dfd3c57.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_mod_count'
+		dataType: int64
+		formatString: 0
+		lineageTag: 68f97cef-d91b-4da6-bc1b-9ef56cb9bc57
+		summarizeBy: sum
+		sourceColumn: result.sys_mod_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Manufacturer'
+		dataType: string
+		lineageTag: f54225fe-c8a9-46c0-8bf3-d546596fa872
+		summarizeBy: none
+		sourceColumn: Product Manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_domain_path'
+		dataType: string
+		lineageTag: e02289a1-933b-4f8a-a2f4-20f5cd577378
+		summarizeBy: none
+		sourceColumn: result.sys_domain_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_tags'
+		dataType: string
+		lineageTag: 45067a82-90ae-44c4-b5da-5786cdaabefe
+		summarizeBy: none
+		sourceColumn: result.sys_tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: a7cf038d-d918-4a61-9ac6-b7692920331e
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Category'
+		dataType: string
+		lineageTag: ceac0b98-4c07-40a8-bb73-f362812c4d88
+		summarizeBy: none
+		sourceColumn: Product Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Client Quote Line' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "x_mia_warehouse_co_quote_line_item?sysparm_exclude_reference_link=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"date_updated", "line_item_id", "product_line_of_business", "product_price", "sys_updated_on", "archived", "number", "sys_id", "product_archived", "product_subcategory", "quote", "sys_updated_by", "sys_created_on", "product_id", "sys_domain", "product_description", "sys_created_by", "amount", "product_part_number", "quantity", "product_notes", "date_created", "sys_mod_count", "product_manufacturer", "sys_domain_path", "sys_tags", "product_name", "product_category"}, {"result.date_updated", "result.line_item_id", "result.product_line_of_business", "result.product_price", "result.sys_updated_on", "result.archived", "result.number", "result.sys_id", "result.product_archived", "result.product_subcategory", "result.quote", "result.sys_updated_by", "result.sys_created_on", "result.product_id", "result.sys_domain", "result.product_description", "result.sys_created_by", "result.amount", "result.product_part_number", "result.quantity", "result.product_notes", "result.date_created", "result.sys_mod_count", "result.product_manufacturer", "result.sys_domain_path", "result.sys_tags", "result.product_name", "result.product_category"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Expanded result1", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Blank Rows",{{"result.date_updated", type any}, {"result.line_item_id", Int64.Type}, {"result.product_line_of_business", type text}, {"result.product_price", type number}, {"result.sys_updated_on", type datetime}, {"result.archived", type logical}, {"result.number", type text}, {"result.sys_id", type text}, {"result.product_archived", type logical}, {"result.product_subcategory", type text}, {"result.quote", type text}, {"result.sys_updated_by", type text}, {"result.sys_created_on", type datetime}, {"result.product_id", Int64.Type}, {"result.sys_domain", type text}, {"result.product_description", type text}, {"result.sys_created_by", type text}, {"result.amount", type number}, {"result.product_part_number", type text}, {"result.quantity", Int64.Type}, {"result.product_notes", type text}, {"result.date_created", type datetime}, {"result.sys_mod_count", Int64.Type}, {"result.product_manufacturer", type text}, {"result.sys_domain_path", type text}, {"result.sys_tags", type any}, {"result.product_name", type text}, {"result.product_category", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.date_updated", "Date Updated"}, {"result.line_item_id", "Line Item Id"}, {"result.product_line_of_business", "Product Line of Business"}, {"result.product_price", "Product Price"}, {"result.archived", "Archived"}, {"result.number", "Number"}, {"result.sys_id", "Sys Id"}, {"result.product_archived", "Product Archived"}, {"result.product_subcategory", "Product Subcategory"}, {"result.quote", "Quote"}, {"result.product_id", "Product Id"}, {"result.sys_domain", "Domain"}, {"result.product_description", "Product Description"}, {"result.amount", "Amount"}, {"result.product_part_number", "Product Part Number"}, {"result.quantity", "Quantity"}, {"result.product_notes", "Product Notes"}, {"result.date_created", "Date Created"}, {"result.product_manufacturer", "Product Manufacturer"}, {"result.product_name", "Product Name"}, {"result.product_category", "Product Category"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

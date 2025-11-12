@@ -1,0 +1,211 @@
+table Company
+	lineageTag: dce70127-3a9c-43e9-974a-737ec815b1a4
+
+	column Country
+		dataType: string
+		lineageTag: 96da11ec-96c5-409b-9c85-72f795d65dc5
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.parent'
+		dataType: string
+		lineageTag: cdc23d16-4acf-4bcb-953f-3444b6d71eaf
+		summarizeBy: none
+		sourceColumn: result.parent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.contact'
+		dataType: string
+		lineageTag: 0c2c611a-9d16-4050-870a-06adda0f6971
+		summarizeBy: none
+		sourceColumn: result.contact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_domain.display_value'
+		dataType: string
+		lineageTag: 8818409b-7b1d-4a39-804b-cb1d8b08e9db
+		summarizeBy: none
+		sourceColumn: result.sys_domain.display_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.sys_domain.link'
+		dataType: string
+		lineageTag: cf8d9238-817d-4cea-b2ee-f08a3974237f
+		summarizeBy: none
+		sourceColumn: result.sys_domain.link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.state'
+		dataType: string
+		lineageTag: b347141b-5116-4af4-8dec-f6d39bf0a93e
+		summarizeBy: none
+		sourceColumn: result.state
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.zip'
+		dataType: string
+		lineageTag: a470f65b-af2c-43af-bb52-8a9095be11db
+		summarizeBy: none
+		sourceColumn: result.zip
+
+		annotation SummarizationSetBy = Automatic
+
+	column Active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 90a6915a-a2a1-4176-a272-7c5db9e9453e
+		summarizeBy: none
+		sourceColumn: Active
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.u_fax_phone_number'
+		dataType: string
+		lineageTag: cf979df0-0b95-45ff-bc93-d554e3afdf94
+		summarizeBy: none
+		sourceColumn: result.u_fax_phone_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.phone'
+		dataType: string
+		lineageTag: e094fdc6-28a1-4b42-b36a-b195d4d4399b
+		summarizeBy: none
+		sourceColumn: result.phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: c65e1737-5434-4aef-beca-ffc58f6cc91b
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.u_phone_number'
+		dataType: string
+		lineageTag: e29b94d0-4694-4857-bc37-e284487e4635
+		summarizeBy: none
+		sourceColumn: result.u_phone_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.primary'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2e02bbf1-fbe7-4be4-99aa-047e20f3f8b8
+		summarizeBy: none
+		sourceColumn: result.primary
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 94d52f1f-0942-428c-b24e-846c4cd2f865
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hubspot company id'
+		dataType: string
+		lineageTag: 2f0230a0-b077-4e8f-94c4-a7171f30cd44
+		summarizeBy: none
+		sourceColumn: Hubspot company id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.manufacturer'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 14f3d452-302d-4f51-9a38-ac9db52f5811
+		summarizeBy: none
+		sourceColumn: result.manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sys ID'
+		dataType: string
+		lineageTag: 976837f2-6184-4aac-bcb3-9490faef7f0b
+		summarizeBy: none
+		sourceColumn: Sys ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.street'
+		dataType: string
+		lineageTag: 65c2b783-5eab-4717-8695-d250cf3203c4
+		summarizeBy: none
+		sourceColumn: result.street
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.vendor'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 151a9cca-1909-4795-a8b8-a8d257c0a648
+		summarizeBy: none
+		sourceColumn: result.vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.u_cv_company_code'
+		dataType: string
+		lineageTag: 1a0e34e6-9ade-4511-a34c-2f4cfaf3403b
+		summarizeBy: none
+		sourceColumn: result.u_cv_company_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.vendor_type'
+		dataType: string
+		lineageTag: 8e6cd984-0db3-40ea-b45a-26195bbf837e
+		summarizeBy: none
+		sourceColumn: result.vendor_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.u_manufacturer_prefix'
+		dataType: string
+		lineageTag: 348f66b0-5722-4e45-a012-38d2fd092041
+		summarizeBy: none
+		sourceColumn: result.u_manufacturer_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'result.customer'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c08c46cb-9367-468f-980f-daa9816c9eba
+		summarizeBy: none
+		sourceColumn: result.customer
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Company = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "core_company?sysparm_display_value=true")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"country", "parent", "contact", "sys_domain", "state", "zip", "active", "u_fax_phone_number", "phone", "name", "u_phone_number", "primary", "city", "x_mia_hubspot_int_hubspot_company_id", "manufacturer", "sys_id", "street", "vendor", "u_cv_company_code", "vendor_type", "u_manufacturer_prefix", "customer"}, {"result.country", "result.parent", "result.contact", "result.sys_domain", "result.state", "result.zip", "result.active", "result.u_fax_phone_number", "result.phone", "result.name", "result.u_phone_number", "result.primary", "result.city", "result.x_mia_hubspot_int_hubspot_company_id", "result.manufacturer", "result.sys_id", "result.street", "result.vendor", "result.u_cv_company_code", "result.vendor_type", "result.u_manufacturer_prefix", "result.customer"}),
+				    #"Expanded result.sys_domain" = Table.ExpandRecordColumn(#"Expanded result1", "result.sys_domain", {"display_value", "link"}, {"result.sys_domain.display_value", "result.sys_domain.link"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Expanded result.sys_domain", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Blank Rows",{{"result.country", type text}, {"result.parent", type any}, {"result.contact", type any}, {"result.sys_domain.display_value", type text}, {"result.sys_domain.link", type text}, {"result.state", type text}, {"result.zip", type text}, {"result.active", type logical}, {"result.u_fax_phone_number", type text}, {"result.phone", type text}, {"result.name", type text}, {"result.u_phone_number", type text}, {"result.primary", type logical}, {"result.city", type text}, {"result.x_mia_hubspot_int_hubspot_company_id", type any}, {"result.manufacturer", type logical}, {"result.sys_id", type text},  {"result.street", type text}, {"result.vendor", type logical}, {"result.u_cv_company_code", type text}, {"result.vendor_type", type any},{"result.u_manufacturer_prefix", type any}, {"result.customer", type logical}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.active", "Active"}, {"result.city", "City"}, {"result.country", "Country"}, {"result.name", "Name"}, {"result.x_mia_hubspot_int_hubspot_company_id", "Hubspot company id"}, {"result.sys_id", "Sys ID"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

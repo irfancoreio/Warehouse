@@ -1,0 +1,69 @@
+table 'Is QCC Required'
+	lineageTag: 5bd1edbe-315d-4c21-9e6d-e986b781ab8e
+
+	column Question
+		dataType: string
+		lineageTag: bf391829-5570-4ea5-bdf4-896f8b73eaf3
+		summarizeBy: none
+		sourceColumn: Question
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is QCC Required'
+		dataType: string
+		lineageTag: 72a3a67c-b4ea-4271-bf19-e9c66cf93dc6
+		summarizeBy: none
+		sourceColumn: Is QCC Required
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created On'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 18f9a7ba-f2bb-4a2c-9b92-b01b8f325098
+		summarizeBy: none
+		sourceColumn: Created On
+
+		variation Variation
+			isDefault
+			relationship: d78588ad-c3d4-4c1b-bd48-e77a41a4ef8f
+			defaultHierarchy: LocalDateTable_9ab1519f-241c-4319-9512-3a8b1ec586e4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RITM
+		dataType: string
+		lineageTag: 62a8a64f-a4c6-4a73-a692-ca3c86760b10
+		summarizeBy: none
+		sourceColumn: RITM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Request
+		dataType: string
+		lineageTag: 56debff3-313d-4204-96f3-46a542d633fa
+		summarizeBy: none
+		sourceColumn: Request
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Is QCC Required' = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(Web.Contents(Webroot & "sc_item_option_mtom?sysparm_query=sc_item_option_mtom?sysparm_query=request_item.cat_item=D4675e7c13b83aa903631223eb3e45a2e^ORrequest_item.cat_item=af2132393b1eae503631223eb3e45a85^ORrequest_item.cat_item=a946d270db19b78083a85878dc9619cd^ORrequest_item.cat_item=23c3dabcdbd5b78083a85878dc96199b^ORrequest_item.cat_item=be51b884473316509b047fdc416d43d4^ORrequest_item.cat_item=38e96cb347a392509b047fdc416d4387^ORrequest_item.cat_item=23c3dabcdbd5b78083a85878dc96199b^sc_item_option.value!=NULL^ORDERBYDESCsys_created_on^sc_item_option.item_option_new.question_text=Is%20QCC%20required&sysparm_display_value=true&sysparm_exclude_reference_link=true&sysparm_fields=request_item,request_item.request,sc_item_option.item_option_new.question_text,sc_item_option.value,sys_created_on")),
+				    #"Converted to Table" = Table.FromRecords({Source}),
+				    #"Expanded result" = Table.ExpandListColumn(#"Converted to Table", "result"),
+				    #"Expanded result1" = Table.ExpandRecordColumn(#"Expanded result", "result", {"sc_item_option.item_option_new.question_text", "sc_item_option.value", "sys_created_on", "request_item", "request_item.request"}, {"result.sc_item_option.item_option_new.question_text", "result.sc_item_option.value", "result.sys_created_on", "result.request_item", "result.request_item.request"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded result1",{{"result.sc_item_option.item_option_new.question_text", type text}, {"result.sc_item_option.value", type text}, {"result.sys_created_on", type datetime}, {"result.request_item", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"result.sc_item_option.item_option_new.question_text", "Question"}, {"result.sc_item_option.value", "Is QCC Required"}, {"result.sys_created_on", "Created On"}, {"result.request_item", "RITM"}, {"result.request_item.request", "Request"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Created On", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
